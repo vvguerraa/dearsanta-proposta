@@ -3,2064 +3,892 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DearSanta — Proposta de Automações</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Proposta Comercial · DearSanta Fase 1 × Guerra Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --gold: #C9A84C;
-    --gold-light: #E8C96A;
-    --gold-dim: rgba(201,168,76,0.15);
-    --dark: #0F0F14;
-    --dark2: #151520;
-    --dark3: #1C1C2A;
-    --card: #181825;
-    --card2: #1E1E2E;
-    --white: #F5F3EE;
-    --muted: #8A8A9A;
-    --border: rgba(201,168,76,0.2);
-    --green: #2ECC71;
-    --blue: #4A9EFF;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--dark);
-    color: var(--white);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  /* ─── NOISE TEXTURE ─── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.4;
-  }
-
-  /* ─── PROGRESS BAR ─── */
-  #progress {
-    position: fixed;
-    top: 0; left: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-light));
-    z-index: 100;
-    transition: width 0.1s;
-    width: 0%;
-  }
-
-  /* ─── NAV ─── */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 50;
-    padding: 1.2rem 3rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(15,15,20,0.85);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    color: var(--gold);
-    letter-spacing: 0.05em;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--gold); }
-
-  /* ─── SECTIONS ─── */
-  section {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* ─── HERO ─── */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 8rem 6rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    top: -30%;
-    right: -15%;
-    width: 700px;
-    height: 700px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: var(--gold-dim);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    padding: 0.4rem 1rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 2.5rem;
-    width: fit-content;
-  }
-
-  .hero-tag::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--gold);
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(0.8); }
-  }
-
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(4rem, 9vw, 8rem);
-    font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.3em;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .hero-sub {
-    font-size: 1.1rem;
-    color: var(--muted);
-    max-width: 520px;
-    margin-top: 1.8rem;
-    margin-bottom: 3rem;
-    line-height: 1.7;
-  }
-
-  .hero-meta {
-    display: flex;
-    gap: 3rem;
-    align-items: center;
-  }
-
-  .hero-meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .hero-meta-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .hero-meta-value {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    color: var(--white);
-  }
-
-  .hero-divider {
-    width: 1px;
-    height: 2.5rem;
-    background: var(--border);
-  }
-
-  /* ─── QUOTE SECTION ─── */
-  .quote-section {
-    background: var(--dark2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 5rem 6rem;
-    overflow: hidden;
-  }
-
-  .quote-intro {
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 3rem;
-  }
-
-  .quotes-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2px;
-  }
-
-  .quote-card {
-    background: var(--card);
-    padding: 2.5rem;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.3s;
-  }
-
-  .quote-card:hover { background: var(--card2); }
-
-  .quote-card::before {
-    content: '\201C';
-    font-family: 'Playfair Display', serif;
-    font-size: 6rem;
-    color: var(--gold);
-    opacity: 0.12;
-    position: absolute;
-    top: -0.5rem;
-    left: 1.5rem;
-    line-height: 1;
-  }
-
-  .quote-text {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    font-style: italic;
-    color: var(--white);
-    line-height: 1.4;
-    margin-bottom: 1rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .quote-context {
-    font-size: 0.8rem;
-    color: var(--gold);
-    letter-spacing: 0.06em;
-  }
-
-  /* ─── SECTION WRAPPER ─── */
-  .section-wrap {
-    padding: 6rem 6rem;
-  }
-
-  .section-header {
-    margin-bottom: 3.5rem;
-  }
-
-  .section-tag {
-    font-size: 0.68rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.8rem;
-    display: block;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--white);
-  }
-
-  .section-title em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .section-desc {
-    margin-top: 1rem;
-    color: var(--muted);
-    max-width: 580px;
-    font-size: 0.95rem;
-    line-height: 1.7;
-  }
-
-  /* ─── INVERNO DESTAQUE ─── */
-  .inverno-section {
-    background: var(--dark2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 6rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .inverno-section::before {
-    content: 'INVERNO';
-    font-family: 'Playfair Display', serif;
-    font-size: 18rem;
-    font-weight: 900;
-    color: var(--white);
-    opacity: 0.02;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    white-space: nowrap;
-    pointer-events: none;
-    letter-spacing: -0.05em;
-  }
-
-  .inverno-inner {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    align-items: center;
-  }
-
-  .inverno-left h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 3rem;
-    font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-  }
-
-  .inverno-left h2 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .inverno-left p {
-    color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.8;
-    margin-bottom: 2rem;
-  }
-
-  .inverno-stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .inverno-stat {
-    background: var(--card);
-    padding: 1.5rem;
-  }
-
-  .inverno-stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.8rem;
-    font-weight: 900;
-    color: var(--gold);
-    line-height: 1;
-    margin-bottom: 0.3rem;
-  }
-
-  .inverno-stat-label {
-    font-size: 0.75rem;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-  }
-
-  .inverno-right {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-
-  .inverno-item {
-    background: var(--card);
-    padding: 1.5rem 2rem;
-    display: flex;
-    align-items: flex-start;
-    gap: 1.2rem;
-    transition: background 0.2s;
-    position: relative;
-  }
-
-  .inverno-item:hover { background: var(--card2); }
-
-  .inverno-item-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 0.75rem;
-    color: var(--gold);
-    margin-top: 0.2rem;
-    flex-shrink: 0;
-    opacity: 0.7;
-  }
-
-  .inverno-item-title {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--white);
-    margin-bottom: 0.3rem;
-  }
-
-  .inverno-item-desc {
-    font-size: 0.8rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  /* ─── SOLUTIONS GRID ─── */
-  .solutions-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .sol-card {
-    background: var(--card);
-    padding: 2rem;
-    transition: background 0.25s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .sol-card:hover { background: var(--card2); }
-
-  .sol-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--gold);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s;
-  }
-
-  .sol-card:hover::after { transform: scaleX(1); }
-
-  .sol-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 0.7rem;
-    color: var(--gold);
-    opacity: 0.6;
-    letter-spacing: 0.1em;
-    margin-bottom: 1rem;
-  }
-
-  .sol-icon {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    display: block;
-  }
-
-  .sol-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 0.6rem;
-    line-height: 1.3;
-  }
-
-  .sol-desc {
-    font-size: 0.8rem;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-
-  /* ─── DETAIL SECTIONS ─── */
-  .detail-block {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-bottom: 1px;
-  }
-
-  .detail-left {
-    background: var(--card);
-    padding: 3rem;
-    border-right: 1px solid var(--border);
-  }
-
-  .detail-right {
-    background: var(--dark2);
-    padding: 3rem;
-  }
-
-  .detail-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.2rem;
-    display: block;
-  }
-
-  .detail-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    font-weight: 700;
-    margin-bottom: 0.8rem;
-    line-height: 1.2;
-  }
-
-  .detail-body {
-    color: var(--muted);
-    font-size: 0.875rem;
-    line-height: 1.75;
-  }
-
-  .flow-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .flow-step {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-    padding: 1rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
-  }
-
-  .flow-step:last-child { border-bottom: none; }
-
-  .flow-step-num {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--gold-dim);
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.65rem;
-    color: var(--gold);
-    flex-shrink: 0;
-    font-family: 'Playfair Display', serif;
-    margin-top: 0.1rem;
-  }
-
-  .flow-step-text {
-    font-size: 0.85rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  .flow-step-text strong {
-    color: var(--white);
-    font-weight: 500;
-  }
-
-  /* ─── FORM FIELDS ─── */
-  .form-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .form-field {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    padding: 0.9rem 0;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-  }
-
-  .form-field:last-child { border-bottom: none; }
-
-  .field-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 0.7rem;
-    color: var(--gold);
-    opacity: 0.7;
-    width: 2rem;
-    flex-shrink: 0;
-    text-align: right;
-  }
-
-  .field-line {
-    width: 1px;
-    height: 1.2rem;
-    background: var(--border);
-    flex-shrink: 0;
-  }
-
-  .field-text {
-    font-size: 0.85rem;
-    color: var(--white);
-    line-height: 1.4;
-  }
-
-  .field-tag {
-    margin-left: auto;
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.2rem 0.6rem;
-    border-radius: 2px;
-    flex-shrink: 0;
-  }
-
-  .field-tag.obrig { background: rgba(201,168,76,0.15); color: var(--gold); }
-  .field-tag.opt   { background: rgba(138,138,154,0.15); color: var(--muted); }
-
-  /* ─── WHATSAPP BUBBLE ─── */
-  .wa-bubble {
-    background: #1F2C34;
-    border-radius: 0 12px 12px 12px;
-    padding: 1.2rem 1.5rem;
-    position: relative;
-    font-size: 0.875rem;
-    color: #E1E1E1;
-    line-height: 1.7;
-    max-width: 460px;
-    border-left: 3px solid #25D366;
-  }
-
-  .wa-bubble::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -8px;
-    border: 0 solid transparent;
-    border-right: 8px solid #1F2C34;
-    border-bottom: 8px solid transparent;
-  }
-
-  .wa-label {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-    font-size: 0.7rem;
-    color: #25D366;
-    font-weight: 500;
-  }
-
-  .wa-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: #25D366;
-  }
-
-  /* ─── INFRA ─── */
-  .infra-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-  }
-
-  .infra-card {
-    background: var(--card);
-    padding: 1.8rem;
-    transition: background 0.2s;
-  }
-
-  .infra-card:hover { background: var(--card2); }
-
-  .infra-icon {
-    font-size: 1.3rem;
-    margin-bottom: 0.8rem;
-    display: block;
-  }
-
-  .infra-name {
-    font-weight: 500;
-    font-size: 0.9rem;
-    color: var(--white);
-    margin-bottom: 0.3rem;
-  }
-
-  .infra-desc {
-    font-size: 0.75rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  .infra-badge {
-    display: inline-block;
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.15rem 0.5rem;
-    border-radius: 2px;
-    margin-top: 0.6rem;
-    background: var(--gold-dim);
-    color: var(--gold);
-    border: 1px solid var(--border);
-  }
-
-  /* ─── PRICING ─── */
-  .pricing-section {
-    background: var(--dark2);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 6rem;
-  }
-
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    margin-top: 3rem;
-  }
-
-  .price-card {
-    background: var(--card);
-    padding: 3rem;
-  }
-
-  .price-card.featured {
-    background: var(--card2);
-    border-left: 2px solid var(--gold);
-  }
-
-  .price-label {
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 0.8rem;
-    display: block;
-  }
-
-  .price-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    color: var(--white);
-    margin-bottom: 0.4rem;
-  }
-
-  .price-subtitle {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-bottom: 2rem;
-  }
-
-  .price-amount {
-    font-family: 'Playfair Display', serif;
-    font-size: 4rem;
-    font-weight: 900;
-    color: var(--white);
-    line-height: 1;
-    margin-bottom: 0.3rem;
-  }
-
-  .price-amount sup {
-    font-size: 1.5rem;
-    vertical-align: super;
-    color: var(--gold);
-  }
-
-  .price-period {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-bottom: 2rem;
-  }
-
-  .price-items {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-  }
-
-  .price-items li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.7rem;
-    font-size: 0.85rem;
-    color: var(--muted);
-    line-height: 1.4;
-  }
-
-  .price-items li::before {
-    content: '→';
-    color: var(--gold);
-    flex-shrink: 0;
-    margin-top: 0.05rem;
-  }
-
-  /* ─── CLOSING ─── */
-  .closing {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 8rem 6rem;
-    position: relative;
-    overflow: hidden;
-    background: var(--dark);
-  }
-
-  .closing::before {
-    content: '';
-    position: absolute;
-    bottom: -20%;
-    left: -10%;
-    width: 600px;
-    height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .closing h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3rem, 6vw, 5.5rem);
-    font-weight: 900;
-    line-height: 1.0;
-    margin-bottom: 1.5rem;
-    max-width: 700px;
-  }
-
-  .closing h2 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .closing p {
-    color: var(--muted);
-    max-width: 520px;
-    font-size: 1rem;
-    line-height: 1.7;
-    margin-bottom: 2.5rem;
-  }
-
-  .closing-line {
-    width: 80px;
-    height: 1px;
-    background: var(--gold);
-    margin-bottom: 3rem;
-  }
-
-  .cta-block {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .cta-text {
-    font-size: 0.75rem;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-  }
-
-  .validity {
-    margin-top: 4rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.75rem;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-  }
-
-  /* ─── SCROLL ANIMATIONS ─── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1);
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .reveal-delay-1 { transition-delay: 0.08s; }
-  .reveal-delay-2 { transition-delay: 0.16s; }
-  .reveal-delay-3 { transition-delay: 0.24s; }
-  .reveal-delay-4 { transition-delay: 0.32s; }
-  .reveal-delay-5 { transition-delay: 0.40s; }
-  .reveal-delay-6 { transition-delay: 0.48s; }
-
-  /* ─── GOLD RULE ─── */
-  .gold-rule {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0;
-  }
-
-  /* ─── RESPONSIVE ─── */
-  @media (max-width: 900px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
-    .hero, .section-wrap, .inverno-section, .pricing-section, .closing { padding: 6rem 1.5rem 3rem; }
-    .quote-section { padding: 3rem 1.5rem; }
-    .quotes-grid { grid-template-columns: 1fr; }
-    .inverno-inner { grid-template-columns: 1fr; gap: 3rem; }
-    .solutions-grid { grid-template-columns: 1fr; }
-    .detail-block { grid-template-columns: 1fr; }
-    .detail-left { border-right: none; border-bottom: 1px solid var(--border); }
-    .infra-grid { grid-template-columns: repeat(2, 1fr); }
-    .pricing-grid { grid-template-columns: 1fr; }
-  }
+:root {
+  --blue:#1B5CFF; --blue2:#4D84FF; --green:#00C896; --green2:#00EEB4;
+  --dark:#070C14; --dark3:#111827; --card:#0D1829;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
+  --text:#7A8FAF; --white:#EEF2FF;
+  --max:1200px; --px:clamp(20px,5vw,72px); --py:clamp(56px,9vw,96px);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--dark);
+  background-image:linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);
+  background-size:56px 56px;
+  color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6;overflow-x:hidden;
+}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--px)}
+em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400}
+
+/* CAPA */
+.capa{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;border-bottom:1px solid var(--border)}
+.capa::before{content:'';position:absolute;top:-10%;right:-5%;width:60vw;height:60vw;background:radial-gradient(ellipse,rgba(27,92,255,0.16) 0%,transparent 65%);pointer-events:none}
+.capa::after{content:'';position:absolute;bottom:-15%;left:-5%;width:50vw;height:50vw;background:radial-gradient(ellipse,rgba(0,200,150,0.10) 0%,transparent 65%);pointer-events:none}
+.capa-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.022) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 20%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse at center,black 20%,transparent 72%);pointer-events:none}
+.capa-inner{position:relative;z-index:1;max-width:var(--max);padding:clamp(80px,12vw,120px) var(--px);display:flex;flex-direction:column;align-items:center}
+.badge-pill{display:inline-flex;background:rgba(27,92,255,0.08);border:1px solid rgba(27,92,255,0.28);padding:7px 18px;border-radius:100px;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue2);margin-bottom:clamp(18px,3vw,26px)}
+.capa-titulo{font-size:clamp(40px,7.5vw,80px);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin-bottom:clamp(18px,3vw,28px);max-width:15ch}
+.capa-titulo em{color:var(--blue2);font-size:1.02em}
+.capa-sub{font-size:clamp(14px,1.8vw,17px);color:var(--text);max-width:540px;line-height:1.8}
+
+/* SEÇÃO */
+.secao{padding:var(--py) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--green);border-radius:1px}
+.eyebrow.blue{color:var(--blue2)}.eyebrow.blue::before{background:var(--blue2)}
+.secao-titulo{font-size:clamp(2.2rem,4.2vw,3.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin-bottom:clamp(10px,2vw,14px)}
+.secao-titulo em{color:var(--blue2);font-size:1.05em}
+.secao-titulo em.verde{color:var(--green)}
+.secao-intro{font-size:clamp(13px,1.6vw,15px);color:var(--text);line-height:1.8;max-width:620px;margin-bottom:clamp(32px,5vw,52px)}
+
+/* ROADMAP */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,18px)}
+@media(max-width:900px){.road{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.road{grid-template-columns:1fr}}
+.road-card{background:var(--card);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:clamp(24px,3vw,30px);position:relative;overflow:hidden}
+.road-card.atual{border-color:rgba(0,200,150,0.45);box-shadow:0 0 0 1px rgba(0,200,150,0.15),0 20px 60px -20px rgba(0,200,150,0.25)}
+.road-num{font-weight:800;font-size:64px;line-height:1;color:rgba(27,92,255,0.10);position:absolute;top:8px;right:16px;user-select:none}
+.road-card.atual .road-num{color:rgba(0,200,150,0.12)}
+.road-tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 11px;border-radius:100px;margin-bottom:14px;color:var(--text);border:1px solid var(--border2);position:relative;z-index:1}
+.road-card.atual .road-tag{color:var(--green);border-color:rgba(0,200,150,0.35);background:rgba(0,200,150,0.08)}
+.road-card h4{font-weight:800;font-size:clamp(16px,1.9vw,19px);letter-spacing:-.02em;margin-bottom:8px;position:relative;z-index:1}
+.road-card p{font-size:12.5px;color:var(--text);line-height:1.65;position:relative;z-index:1}
+
+/* DOMÍNIOS */
+.dom-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,18px)}
+@media(max-width:700px){.dom-grid{grid-template-columns:1fr}}
+.dom-card{background:var(--card);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:clamp(24px,3vw,32px);transition:border-color .25s,transform .25s}
+.dom-card:hover{border-color:rgba(0,200,150,0.3);transform:translateY(-4px)}
+.dom-url{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(14px,1.7vw,17px);font-weight:600;color:var(--white);margin-bottom:6px;word-break:break-all}
+.dom-url span{color:var(--green)}
+.dom-quem{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue2);margin-bottom:12px}
+.dom-card p{font-size:13px;color:var(--text);line-height:1.7}
+.dom-card.futuro{border-style:dashed;opacity:.75}
+.dom-card.futuro .dom-quem{color:var(--text)}
+
+/* PDV */
+.pdv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,18px)}
+@media(max-width:900px){.pdv-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.pdv-grid{grid-template-columns:1fr}}
+.pdv-card{background:var(--card);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:clamp(24px,3vw,30px);transition:border-color .25s,transform .25s}
+.pdv-card:hover{border-color:rgba(0,200,150,0.3);transform:translateY(-4px)}
+.pdv-icon{width:42px;height:42px;border-radius:11px;background:rgba(0,200,150,0.1);border:1px solid rgba(0,200,150,0.28);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.pdv-icon svg{width:21px;height:21px;stroke:var(--green)}
+.pdv-card h4{font-weight:800;font-size:clamp(15px,1.8vw,18px);letter-spacing:-.02em;margin-bottom:8px}
+.pdv-card p{font-size:12.5px;color:var(--text);line-height:1.7}
+
+/* FORA DO ESCOPO */
+.fora{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.6vw,14px)}
+@media(max-width:700px){.fora{grid-template-columns:1fr}}
+.fora-item{display:flex;align-items:flex-start;gap:12px;padding:16px 20px;border:1px solid var(--border);border-radius:12px;background:var(--dark3)}
+.fora-item b{display:block;font-weight:700;font-size:14px;margin-bottom:2px}
+.fora-item span{font-size:12.5px;color:var(--text);line-height:1.6}
+.fora-dot{width:8px;height:8px;border-radius:50%;background:var(--text);margin-top:7px;flex-shrink:0}
+
+/* INVESTIMENTO */
+.invest-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,18px)}
+@media(max-width:620px){.invest-grid{grid-template-columns:1fr}}
+.invest-card{border-radius:14px;padding:clamp(28px,4vw,44px);position:relative;overflow:hidden}
+.invest-card.main{background:var(--blue);border:1px solid rgba(27,92,255,0.5);box-shadow:0 8px 16px rgba(0,0,10,0.4),0 28px 56px -8px rgba(0,20,80,0.5)}
+.invest-card.main::before{content:'';position:absolute;top:-40%;right:-20%;width:80%;height:80%;background:radial-gradient(circle,rgba(255,255,255,0.12) 0%,transparent 65%);pointer-events:none}
+.invest-card.alt{background:var(--dark3);border:1px solid var(--border)}
+.invest-card.alt::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--green)}
+.invest-label{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;display:block;position:relative;z-index:1}
+.main .invest-label{color:rgba(255,255,255,0.65)}.alt .invest-label{color:var(--text)}
+.invest-valor{font-weight:800;font-size:clamp(44px,7.5vw,64px);line-height:1;margin-bottom:22px;position:relative;z-index:1}
+.invest-valor sup{font-size:clamp(16px,3vw,22px);font-weight:600;vertical-align:super}
+.main .invest-valor{color:#fff}.main .invest-valor sup{color:rgba(255,255,255,0.7)}
+.alt .invest-valor sup{color:var(--green)}
+.invest-desc{font-size:13px;line-height:1.75;position:relative;z-index:1;margin-bottom:18px}
+.main .invest-desc{color:rgba(255,255,255,0.75)}.alt .invest-desc{color:var(--text)}
+.invest-list{list-style:none;position:relative;z-index:1}
+.invest-list li{display:flex;gap:9px;font-size:12.5px;line-height:1.5;padding:6px 0}
+.invest-list li::before{content:'→';flex-shrink:0}
+.main .invest-list li{color:rgba(255,255,255,0.9)}.main .invest-list li::before{color:#fff}
+.alt .invest-list li{color:var(--white)}.alt .invest-list li::before{color:var(--green)}
+
+/* ═════════ PRÉVIA DAS TELAS (moldura Guerra) ═════════ */
+.pv-tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;padding-bottom:4px;scrollbar-width:none}
+.pv-tabs::-webkit-scrollbar{display:none}
+.pv-tab{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:100px;border:1px solid var(--border2);background:rgba(255,255,255,0.03);color:var(--text);font:600 12.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:all .2s}
+.pv-tab:hover{color:var(--white);border-color:rgba(27,92,255,0.4)}
+.pv-tab i{font-style:normal;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;font-size:10.5px}
+.pv-tab.on{color:#fff;border-color:rgba(27,92,255,0.6);background:rgba(27,92,255,0.14)}
+.pv-tab.on i{background:var(--blue);color:#fff}
+.pv-device{background:#0B1322;border:1px solid rgba(255,255,255,0.1);border-radius:22px;padding:clamp(6px,1.3vw,14px);box-shadow:0 40px 100px -30px rgba(0,0,0,.85),0 0 0 1px rgba(27,92,255,0.08)}
+.pv-stage{position:relative;width:100%;aspect-ratio:1000/625;overflow:hidden;border-radius:12px;background:#FFF7EA}
+.pv-canvas{position:absolute;top:0;left:0;width:1000px;height:625px;transform-origin:0 0}
+.pv-foot{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pv-cap{font-size:14px;color:var(--text);line-height:1.6;max-width:640px}
+.pv-cap b{color:var(--white);font-weight:700;margin-right:6px}
+.pv-nav-btns{display:flex;gap:8px}
+.pv-nav-btns button{width:40px;height:40px;border-radius:10px;border:1px solid var(--border2);background:rgba(255,255,255,0.03);color:var(--white);cursor:pointer;font-size:16px;transition:all .2s}
+.pv-nav-btns button:hover{border-color:var(--blue2);background:rgba(27,92,255,0.14)}
+
+/* ═════════ TELAS DO PDV (design system DearSanta) ═════════ */
+.pv-canvas{font-family:'Plus Jakarta Sans',sans-serif;color:#55391D;background:#FFF7EA;line-height:1.4;font-size:13px;font-variant-numeric:tabular-nums lining-nums}
+.pv-canvas svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.pv-canvas button{font-family:inherit;cursor:pointer}
+.pv-canvas .num{font-variant-numeric:tabular-nums}
+.pv-screen{position:absolute;inset:0;display:none}
+.pv-screen.on{display:flex;animation:pvIn .35s ease}
+@keyframes pvIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pv-h{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;font-style:normal}
+
+/* frame do app */
+.pv-rail{width:72px;background:#F6E9D5;border-right:1px solid #E6D8C4;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px}
+.pv-logo{width:42px;height:42px;border-radius:12px;background:#3183C5;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:14px;margin-bottom:14px}
+.pv-ni{width:56px;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:500;color:#7A6B5D;position:relative}
+.pv-ni svg{width:20px;height:20px}
+.pv-ni.on{background:#FFFCF5;color:#3183C5;box-shadow:0 1px 2px rgba(85,57,29,.08)}
+.pv-ni.on::before{content:'';position:absolute;left:-8px;top:13px;bottom:13px;width:3px;border-radius:2px;background:#3183C5}
+.pv-sp{flex:1}
+.pv-main{flex:1;display:flex;flex-direction:column;min-width:0}
+.pv-top{height:58px;flex-shrink:0;border-bottom:1px solid #E6D8C4;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.pv-tl{display:flex;align-items:center;gap:10px}
+.pv-back{width:32px;height:32px;border-radius:9px;border:1px solid #E6D8C4;background:#FFFCF5;color:#55391D;display:flex;align-items:center;justify-content:center}
+.pv-title{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;font-size:18px}
+.pv-sub{font-size:12.5px;color:#7A6B5D}
+.pv-tr{display:flex;align-items:center;gap:14px}
+.pv-time{font-size:12.5px;color:#7A6B5D;display:flex;align-items:center;gap:6px}
+.pv-time svg{width:15px;height:15px}
+.pv-acc{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border:1px solid #E6D8C4;border-radius:999px;background:#FFFCF5;font-size:12.5px}
+.pv-acc .ic{width:28px;height:28px;border-radius:50%;background:#E6F1FB;color:#3183C5;display:flex;align-items:center;justify-content:center}
+.pv-acc .ic svg{width:15px;height:15px}
+.pv-acc span{color:#7A6B5D}
+.pv-body{flex:1;padding:18px 22px;min-height:0;display:flex;gap:16px}
+.pv-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pv-grow{flex:1}
+.pv-card{background:#FFFCF5;border:1px solid #E6D8C4;border-radius:14px}
+.pv-pad{padding:16px 18px}
+.pv-label{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7A6B5D}
+.pv-btn{height:42px;padding:0 18px;white-space:nowrap;border-radius:10px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #D9CCBB;background:#FFFCF5;color:#55391D;transition:all .15s}
+.pv-btn:hover{border-color:#3183C5}
+.pv-btn.pri{background:#3183C5;border-color:#3183C5;color:#fff}
+.pv-btn.pri:hover{background:#2A70AA}
+.pv-btn.full{width:100%}
+.pv-btn svg{width:16px;height:16px}
+.pv-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:7px 0}
+.pv-row span{color:#7A6B5D}
+.pv-hr{height:1px;background:#E6D8C4;margin:6px 0}
+.pv-muted{font-size:11.5px;color:#7A6B5D}
+
+/* login */
+.pv-login{display:flex;width:100%;height:100%}
+.pv-brand{width:360px;background:#3183C5;color:#fff;padding:40px 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.pv-brand::after{content:'';position:absolute;right:-90px;bottom:-90px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(255,255,255,0.18)}
+.pv-brand .bn{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.03em;font-size:34px;line-height:1}
+.pv-brand .bs{font-size:13px;opacity:.8;margin-top:6px;letter-spacing:.12em;text-transform:uppercase}
+.pv-brand .bt{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;font-size:44px;font-weight:700}
+.pv-brand .bd{font-size:13px;opacity:.8}
+.pv-auth{flex:1;padding:34px 40px;display:flex;flex-direction:column;align-items:center}
+.pv-ops{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;margin:16px 0 22px}
+.pv-op{border:1.5px solid #E6D8C4;background:#FFFCF5;border-radius:14px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .15s}
+.pv-op .ic{width:36px;height:36px;border-radius:50%;background:#F6E9D5;color:#7A6B5D;margin:0 auto 6px;display:flex;align-items:center;justify-content:center}
+.pv-op b{display:block;font-size:13.5px}
+.pv-op span{font-size:11px;color:#7A6B5D}
+.pv-op.on{border-color:#3183C5;background:#F2F8FD}
+.pv-op.on .ic{background:#3183C5;color:#fff}
+.pv-dots{display:flex;gap:14px;margin-bottom:16px}
+.pv-dots i{width:14px;height:14px;border-radius:50%;border:1.5px solid #D9CCBB;transition:all .15s}
+.pv-dots i.f{background:#3183C5;border-color:#3183C5}
+.pv-keys{display:grid;grid-template-columns:repeat(3,72px);gap:8px}
+.pv-key{height:48px;border-radius:12px;border:1px solid #E6D8C4;background:#FFFCF5;font-size:18px;font-weight:600;color:#55391D;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.pv-key:hover{border-color:#3183C5}
+.pv-key:active{transform:scale(.95);background:#F2F8FD}
+.pv-key.sm{font-size:11.5px;color:#7A6B5D;font-weight:500}
+
+/* mesas */
+.pv-toolbar{display:flex;align-items:center;gap:16px}
+.pv-seg{display:flex;background:#F6E9D5;border-radius:10px;padding:3px}
+.pv-seg span{padding:7px 16px;border-radius:8px;font-size:12.5px;font-weight:500;color:#7A6B5D}
+.pv-seg span.on{background:#FFFCF5;color:#55391D;box-shadow:0 1px 2px rgba(85,57,29,.1)}
+.pv-legend{display:flex;gap:14px;font-size:12px;color:#7A6B5D;flex:1}
+.pv-legend span{display:flex;align-items:center;gap:6px}
+.pv-legend i{width:9px;height:9px;border-radius:3px}
+.d-livre{background:#D9CCBB}.d-ocup{background:#3183C5}.d-conta{background:#B98A4E}
+.pv-tables{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);gap:12px;flex:1;min-height:0}
+.pv-tb{border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;background:#FFFCF5;border:1px solid #E6D8C4}
+.pv-tb-h{display:flex;justify-content:space-between;align-items:center}
+.pv-tb-h b{font-size:14px}
+.pv-tb-h span{display:flex;align-items:center;gap:4px;font-size:11.5px;color:#7A6B5D}
+.pv-tb-h span svg{width:14px;height:14px}
+.pv-tb-v{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;font-size:19px}
+.pv-tb-f{display:flex;justify-content:space-between;font-size:11.5px;color:#7A6B5D}
+.pv-tb-free{font-size:12.5px;color:#9A8B7D}
+.pv-tb.ocup{background:#F2F8FD;border-color:#B5D2EC}
+.pv-tb.ocup .pv-tb-v{color:#2A70AA}
+.pv-tb.conta{background:#FFF0D4;border-color:#E0C49C}
+.pv-tag{display:inline-block;font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;background:#B98A4E;color:#fff}
+.pv-tb.sel{box-shadow:0 0 0 2px #3183C5;cursor:pointer;transition:transform .15s}
+.pv-tb.sel:hover{transform:translateY(-2px)}
+
+/* pedido */
+.pv-cats{width:150px;display:flex;flex-direction:column;gap:4px}
+.pv-cat{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:10px;font-size:13px;font-weight:500;color:#7A6B5D}
+.pv-cat span{font-size:11px}
+.pv-cat.on{background:#3183C5;color:#fff}
+.pv-search{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid #E6D8C4;border-radius:10px;background:#FFFCF5;color:#9A8B7D;font-size:12.5px}
+.pv-search svg{width:16px;height:16px}
+.pv-prods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pv-prod{background:#FFFCF5;border:1px solid #E6D8C4;border-radius:12px;padding:12px;height:92px;display:flex;flex-direction:column;justify-content:space-between;position:relative;cursor:pointer;transition:all .15s}
+.pv-prod:hover{border-color:#3183C5}
+.pv-prod-n{font-size:13px;font-weight:600;line-height:1.3}
+.pv-prod-f{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#7A6B5D}
+.pv-prod-f i{width:26px;height:26px;border-radius:8px;background:#E6F1FB;color:#3183C5;display:flex;align-items:center;justify-content:center}
+.pv-prod-f i svg{width:15px;height:15px}
+.pv-badge{position:absolute;top:-7px;right:-7px;min-width:22px;height:22px;border-radius:999px;background:#3183C5;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 6px;border:2px solid #FFF7EA}
+.pv-cmd{width:300px;display:flex;flex-direction:column}
+.pv-cmd-h{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #E6D8C4}
+.pv-cmd-h b{font-size:14px}
+.pv-items{flex:1;padding:4px 16px;overflow:hidden}
+.pv-it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #F0E5D2}
+.pv-it:last-child{border-bottom:none}
+.pv-it-q{font-weight:700;color:#3183C5;width:22px;font-size:13px}
+.pv-it-m{flex:1;min-width:0}
+.pv-it-m b{display:block;font-size:13px;font-weight:600}
+.pv-it-m small{display:flex;align-items:center;gap:4px;font-size:11px;color:#7A6B5D;margin-top:2px}
+.pv-it-m small svg{width:12px;height:12px}
+.pv-it-r{text-align:right}
+.pv-it-r b{display:block;font-size:13px}
+.st{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;display:inline-block;margin-top:3px}
+.st.sent{background:#F0E5D2;color:#7A6B5D}
+.st.new{background:#E6F1FB;color:#2A70AA}
+.pv-cmd-f{padding:12px 16px 16px;border-top:1px solid #E6D8C4}
+.pv-btns{display:flex;gap:8px;margin-top:8px}
+.pv-btns .pv-btn{flex:1;padding:0 10px}
+
+/* conta */
+.pv-table{width:100%;border-collapse:collapse;margin-top:10px}
+.pv-table th{text-align:left;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7A6B5D;padding:8px 0;border-bottom:1px solid #E6D8C4}
+.pv-table td{padding:12px 0;border-bottom:1px solid #F0E5D2;font-size:13.5px}
+.pv-table th:not(:first-child),.pv-table td:not(:first-child){text-align:right}
+.pv-tog{width:36px;height:21px;border-radius:999px;background:#3183C5;position:relative;flex-shrink:0}
+.pv-tog::after{content:'';position:absolute;right:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff}
+.pv-total{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 4px}
+.pv-total span{font-size:13px;font-weight:600}
+.pv-total b{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;font-size:28px;color:#3183C5}
+.pv-split{background:#F6E9D5;border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;margin:12px 0}
+.pv-step{display:flex;align-items:center;gap:12px}
+.pv-step button{width:30px;height:30px;border-radius:8px;border:1px solid #D9CCBB;background:#FFFCF5;color:#55391D;display:flex;align-items:center;justify-content:center}
+.pv-step button svg{width:14px;height:14px}
+.pv-step b{font-size:16px;min-width:14px;text-align:center}
+
+/* pagamento */
+.pv-pms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv-pm{border:1.5px solid #E6D8C4;background:#FFFCF5;border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s}
+.pv-pm:hover{border-color:rgba(49,131,197,.5)}
+.pv-pm .ic{width:42px;height:42px;border-radius:11px;background:#F6E9D5;color:#7A6B5D;display:flex;align-items:center;justify-content:center}
+.pv-pm .ic svg{width:21px;height:21px}
+.pv-pm b{font-size:14.5px}
+.pv-pm.on{border-color:#3183C5;background:#F2F8FD}
+.pv-pm.on .ic{background:#3183C5;color:#fff}
+.pv-amount{display:flex;align-items:center;justify-content:space-between;padding:16px 18px}
+.pv-amount b{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em;font-weight:800;font-size:30px}
+.pv-chips{display:flex;gap:8px}
+.pv-chip{padding:7px 13px;border-radius:999px;border:1px solid #D9CCBB;font-size:12px;font-weight:500;color:#7A6B5D;background:#FFFCF5}
+.pv-chip.on{background:#3183C5;border-color:#3183C5;color:#fff}
+.pv-paid{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #F0E5D2;font-size:13px}
+.pv-paid .ck{width:22px;height:22px;border-radius:50%;background:#E6F1FB;color:#3183C5;display:flex;align-items:center;justify-content:center}
+.pv-paid .ck svg{width:13px;height:13px;stroke-width:2.4}
+.pv-rest{background:#F2F8FD;border:1px solid #B5D2EC;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;margin:14px 0}
+.pv-rest span{font-size:12.5px;font-weight:600;color:#2A70AA}
+.pv-rest b{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;font-size:22px;color:#2A70AA}
+
+/* finalizado */
+.pv-done{width:460px;margin:auto;padding:30px 32px;text-align:center}
+.pv-check{width:64px;height:64px;border-radius:50%;background:#E6F1FB;color:#3183C5;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.pv-screen.on .pv-check{animation:pvPop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pvPop{from{transform:scale(0)}to{transform:scale(1)}}
+.pv-check svg{width:30px;height:30px;stroke-width:2.4}
+.pv-done .pv-row{text-align:left}
+
+/* caixa */
+.pv-kpis{display:grid;grid-template-columns:repeat(3,1fr)}
+.pv-kpi{padding:16px 18px}
+.pv-kpi+.pv-kpi{border-left:1px solid #E6D8C4}
+.pv-kpi b{display:block;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;font-weight:800;font-size:24px;margin-top:4px}
+.pv-bar{display:grid;grid-template-columns:78px 1fr 92px 36px;align-items:center;gap:12px;padding:7px 0;font-size:13px}
+.pv-bar .tr{height:10px;border-radius:999px;background:#F0E5D2;overflow:hidden}
+.pv-bar .tr i{display:block;height:100%;border-radius:999px}
+.pv-bar .v{text-align:right;font-weight:600}
+.pv-bar .p{text-align:right;font-size:11.5px;color:#7A6B5D}
+.pv-att{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F0E5D2;font-size:13px}
+.pv-att:last-child{border-bottom:none}
+.pv-att .ic{width:28px;height:28px;border-radius:50%;background:#F6E9D5;color:#7A6B5D;display:flex;align-items:center;justify-content:center}
+.pv-att .ic svg{width:14px;height:14px}
+.pv-att>span:not(.ic){flex:1}
+.pv-att .ic{flex:0 0 28px}
+.pv-att small{color:#7A6B5D;font-size:11.5px;margin-right:14px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:.08s}.rd2{transition-delay:.16s}.rd3{transition-delay:.24s}
 </style>
 </head>
 <body>
 
-<div id="progress"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 2.9-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14c2 .6 3.5 2.6 3.5 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="6" y="14" width="12" height="7"/></symbol>
+  <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9 9-9z"/><path d="M8.5 12h7"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></symbol>
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9l-5 5M12 9l5 5"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-arrowup" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-arrowdown" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+</svg>
 
-<nav>
-  <span class="nav-logo">DearSanta Café & Bistrô × Automação</span>
-  <ul class="nav-links">
-    <li><a href="#contexto">Contexto</a></li>
-    <li><a href="#inverno">Inverno</a></li>
-    <li><a href="#solucoes">Soluções</a></li>
-    <li><a href="#infra">Infraestrutura</a></li>
-    <li><a href="#investimento">Investimento</a></li>
-  </ul>
-</nav>
-
-<!-- ══ HERO ══ -->
-<section class="hero">
-  <div class="hero-tag">Proposta Comercial · Abril 2025</div>
-  <h1 class="reveal">Deixar as<br>coisas mais<br><em>eficientes.</em></h1>
-  <p class="hero-sub reveal reveal-delay-1">
-    Automação inteligente construída especificamente para a DearSanta Café & Bistrô — para que o inverno, o grande auge que está por vir, chegue com a estrutura que esse momento merece.
-  </p>
-  <div class="hero-meta reveal reveal-delay-2">
-    <div class="hero-meta-item">
-      <span class="hero-meta-label">Cliente</span>
-      <span class="hero-meta-value">João Fogaça</span>
-    </div>
-    <div class="hero-divider"></div>
-    <div class="hero-meta-item">
-      <span class="hero-meta-label">Negócio</span>
-      <span class="hero-meta-value">DearSanta Café & Bistrô</span>
-    </div>
-    <div class="hero-divider"></div>
-    <div class="hero-meta-item">
-      <span class="hero-meta-label">Escopo</span>
-      <span class="hero-meta-value">7 automações</span>
-    </div>
+<!-- CAPA -->
+<section class="capa">
+  <div class="capa-grid"></div>
+  <div class="capa-inner">
+    <div class="badge-pill">Proposta Comercial</div>
+    <h1 class="capa-titulo">A operação da DearSanta em <em>um só sistema.</em></h1>
+    <p class="capa-sub">Fase 1: nova estrutura de acessos e o PDV próprio da DearSanta.</p>
   </div>
 </section>
 
-<!-- ══ SOLUÇÕES ══ -->
-<section class="section-wrap" id="solucoes">
-  <div class="section-header">
-    <span class="section-tag reveal">O que vamos construir</span>
-    <h2 class="section-title reveal reveal-delay-1">7 automações.<br><em>Uma operação diferente.</em></h2>
-    <p class="section-desc reveal reveal-delay-2">Cada solução foi pensada a partir das dores que você mesmo mapeou. Nada genérico — tudo construído para a DearSanta.</p>
-  </div>
-  <div class="solutions-grid reveal reveal-delay-2">
-    <div class="sol-card">
-      <span class="sol-num">01</span>
-      <span class="sol-icon">🗂️</span>
-      <div class="sol-title">CRM DataCrazy — Configuração Completa</div>
-      <div class="sol-desc">Base de tudo. Pipeline configurado com colunas por etapa (Eventos, Encomendas, Seleção) + integração com n8n + Instagram nativo + treinamento completo. Primeira entrega do projeto.</div>
-    </div>
-    <div class="sol-card">
-      <span class="sol-num">02</span>
-      <span class="sol-icon">📋</span>
-      <div class="sol-title">Orçamento para Eventos</div>
-      <div class="sol-desc">Formulário próprio → PDF gerado automaticamente → enviado via WhatsApp. Do pedido ao orçamento sem você tocar, com lead registrado no CRM.</div>
-    </div>
-    <div class="sol-card">
-      <span class="sol-num">03</span>
-      <span class="sol-icon">🎂</span>
-      <div class="sol-title">Encomenda de Tortas</div>
-      <div class="sol-desc">Formulário de pedido + confirmação automática + lembrete 1 dia antes + planilha de produção atualizada em tempo real para a Vale Venetto.</div>
-    </div>
-    <div class="sol-card">
-      <span class="sol-num">04</span>
-      <span class="sol-icon">⭐</span>
-      <div class="sol-title">Pesquisa de Satisfação NPS</div>
-      <div class="sol-desc">Disparo automático após a visita via WhatsApp — cliente escolhe como avaliar: formulário próprio, Google Meu Negócio ou respondendo ali mesmo no chat.</div>
-    </div>
-    <div class="sol-card">
-      <span class="sol-num">05</span>
-      <span class="sol-icon">👥</span>
-      <div class="sol-title">Processo Seletivo</div>
-      <div class="sol-desc">Formulário pré-qualificatório no lugar do PDF por e-mail. Pipeline automático no DataCrazy. Candidatos avançam ou recebem retorno sem trabalho manual.</div>
-    </div>
-    <div class="sol-card">
-      <span class="sol-num">06</span>
-      <span class="sol-icon">📅</span>
-      <div class="sol-title">Sistema de Reservas Próprio</div>
-      <div class="sol-desc">App de reservas desenvolvido especificamente para a DearSanta. Cliente acessa pelo link — via WhatsApp, Instagram ou linktree — escolhe mesa, data e horário, e recebe confirmação automática.</div>
-    </div>
-    <div class="sol-card">
-      <span class="sol-num">07</span>
-      <span class="sol-icon">💬</span>
-      <div class="sol-title">Bot WhatsApp + Atendimento Instagram</div>
-      <div class="sol-desc">Bot de tira-dúvidas e redirecionamento. Encomendas e reservas já têm fluxo próprio — o bot fica focado em responder dúvidas frequentes e direcionar o cliente para o canal certo com agilidade.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ DETALHES — CRM DATACRAZY ══ -->
-<section id="detalhe-crm">
-  <div style="padding: 0 6rem 0; margin-bottom: 1px;">
-    <span class="section-tag reveal">Solução 01 — detalhamento</span>
-    <h3 class="section-title reveal reveal-delay-1" style="font-size:2rem; margin-bottom:0.5rem;">CRM <em>DataCrazy</em></h3>
-    <p class="section-desc reveal reveal-delay-2" style="margin-bottom:1.5rem;">A base de tudo. Antes de qualquer automação rodar, o CRM precisa estar configurado — é ele que centraliza cada lead, cada encomenda, cada candidato e cada atendimento que chega pelos canais da DearSanta.</p>
-  </div>
-  <div class="detail-block reveal">
-    <div class="detail-left">
-      <span class="detail-label">Por que o DataCrazy</span>
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-step-num">→</div>
-          <div class="flow-step-text"><strong>Instagram integrado nativamente</strong> — DMs do Instagram entram direto no CRM sem intermediários, sem Zapier, sem custo extra de integração</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">→</div>
-          <div class="flow-step-text"><strong>WhatsApp + Instagram no mesmo painel</strong> — toda a comunicação com o cliente centralizada em um só lugar, com histórico completo de cada conversa</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">→</div>
-          <div class="flow-step-text"><strong>API REST + webhooks nativos</strong> — comunicação direta com o n8n via HTTP Request, sem depender de nodes específicos ou plataformas intermediárias</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">→</div>
-          <div class="flow-step-text"><strong>Pipeline visual por colunas</strong> — cada tipo de atendimento (evento, encomenda, candidatura) avança por etapas com visibilidade total do status</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">→</div>
-          <div class="flow-step-text"><strong>Histórico de cliente unificado</strong> — o João vê em um clique tudo que aquele cliente já pediu, reservou ou perguntou — em qualquer canal</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">→</div>
-          <div class="flow-step-text"><strong>Notificações automáticas internas</strong> — quando um lead entra, um card é criado e o responsável é avisado instantaneamente via WhatsApp</div>
-        </div>
+<!-- PLANO -->
+<section class="secao">
+  <div class="wrap">
+    <div class="eyebrow reveal">O plano</div>
+    <h2 class="secao-titulo reveal rd1">Sair do Connect Plug, <em class="verde">por etapas.</em></h2>
+    <p class="secao-intro reveal rd2">Hoje PDV, estoque e notas ficam no Connect Plug, separados do sistema da DearSanta. O objetivo é trazer tudo para dentro, uma fase de cada vez, sem parar a operação.</p>
+    <div class="road">
+      <div class="road-card atual reveal">
+        <div class="road-num">1</div>
+        <span class="road-tag">Esta proposta</span>
+        <h4>Estrutura e PDV</h4>
+        <p>Novos acessos por subdomínio e o ponto de venda completo, com produtos e dados fiscais.</p>
       </div>
-
-      <div style="margin-top:1.8rem;">
-        <span class="detail-label">O que será configurado</span>
-        <div class="flow-steps">
-          <div class="flow-step">
-            <div class="flow-step-num">1</div>
-            <div class="flow-step-text"><strong>Pipeline único</strong> com colunas: Novo → Em análise → Em produção → Aguardando → Concluído · adaptado para eventos, encomendas e seleção</div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step-num">2</div>
-            <div class="flow-step-text"><strong>Integração com n8n via API</strong> — todos os formulários e o app de reservas criam cards no CRM automaticamente ao receber um novo pedido</div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step-num">3</div>
-            <div class="flow-step-text"><strong>Instagram DMs conectado</strong> — mensagens recebidas no Instagram entram no painel e podem ser respondidas sem sair do CRM</div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step-num">4</div>
-            <div class="flow-step-text"><strong>Treinamento completo</strong> — João e equipe aprendem a usar o pipeline, visualizar leads e responder pelo painel antes da entrega final</div>
-          </div>
-        </div>
+      <div class="road-card reveal rd1">
+        <div class="road-num">2</div>
+        <span class="road-tag">Próxima fase</span>
+        <h4>Estoque</h4>
+        <p>Entrada de insumos, baixa automática pelas vendas do PDV e alertas de reposição.</p>
       </div>
-    </div>
-
-    <div class="detail-right" style="display:flex; flex-direction:column; gap:1.5rem;">
-      <span class="detail-label">Instagram — integração oficial</span>
-
-      <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; border-left:3px solid var(--gold);">
-        <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.6rem;">Por que isso importa</div>
-        <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); margin-bottom:0.6rem;">A DearSanta recebe encomendas e reservas pelo Instagram todo dia</div>
-        <div style="font-size:0.82rem; color:var(--muted); line-height:1.65;">Sem CRM, cada DM é uma conversa solta no Instagram — sem histórico organizado, sem garantia de resposta, sem visibilidade do time. Com o DataCrazy, cada mensagem vira um card no pipeline. Nenhum lead some.</div>
+      <div class="road-card reveal rd2">
+        <div class="road-num">3</div>
+        <span class="road-tag">Próxima fase</span>
+        <h4>Financeiro</h4>
+        <p>Caixa, contas a pagar e receber, e resultado do mês a partir das vendas reais.</p>
       </div>
-
-      <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; border-left:3px solid #E1306C;">
-        <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:#E1306C; margin-bottom:0.6rem;">Integração via Meta API oficial</div>
-        <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); margin-bottom:0.6rem;">Sem riscos de bloqueio de conta</div>
-        <div style="font-size:0.82rem; color:var(--muted); line-height:1.65;">A integração do DataCrazy com o Instagram usa a API oficial da Meta — não é automação não autorizada. A conta da DearSanta está protegida e em conformidade com as políticas da plataforma.</div>
-      </div>
-
-      <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; border-left:3px solid #4A9EFF;">
-        <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:#4A9EFF; margin-bottom:0.6rem;">O que a integração entrega</div>
-        <div class="form-fields" style="margin-top:0.4rem;">
-          <div class="form-field"><span class="field-num">→</span><div class="field-line"></div><span class="field-text">DMs recebidas aparecem no painel do DataCrazy em tempo real</span></div>
-          <div class="form-field"><span class="field-num">→</span><div class="field-line"></div><span class="field-text">Resposta enviada pelo CRM chega como DM no Instagram do cliente</span></div>
-          <div class="form-field"><span class="field-num">→</span><div class="field-line"></div><span class="field-text">Histórico de toda a conversa salvo no perfil do lead</span></div>
-          <div class="form-field"><span class="field-num">→</span><div class="field-line"></div><span class="field-text">Lead criado automaticamente quando uma DM chega pela primeira vez</span></div>
-          <div class="form-field"><span class="field-num">→</span><div class="field-line"></div><span class="field-text">WhatsApp e Instagram unificados — um cliente, um histórico</span></div>
-        </div>
-      </div>
-
-      <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; border-left:3px solid var(--green);">
-        <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); margin-bottom:0.6rem;">Primeira entrega do projeto</div>
-        <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); margin-bottom:0.5rem;">O CRM fica pronto antes de tudo</div>
-        <div style="font-size:0.82rem; color:var(--muted); line-height:1.65;">Todos os outros fluxos — formulários, bot, pesquisa de satisfação, processo seletivo — dependem do CRM funcionando. Por isso ele é a primeira entrega. Com a base no lugar, cada automação que vem depois cai direto no lugar certo.</div>
+      <div class="road-card reveal rd3">
+        <div class="road-num">4</div>
+        <span class="road-tag">Futuro</span>
+        <h4>Fiscal e clientes</h4>
+        <p>Emissão de NFC-e, cadastro de clientes com histórico, pontos e lojinha de brindes.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ DETALHES — ORÇAMENTO EVENTOS ══ -->
-<section id="detalhe-orcamento">
-  <div style="padding: 0 6rem 0; margin-bottom: 1px;">
-    <span class="section-tag reveal">Solução 02 — detalhamento</span>
-    <h3 class="section-title reveal reveal-delay-1" style="font-size:2rem; margin-bottom:2rem;">Orçamento para <em>Eventos</em></h3>
-  </div>
-  <div class="detail-block reveal">
-    <div class="detail-left">
-      <span class="detail-label">Fluxo automatizado</span>
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-step-num">1</div>
-          <div class="flow-step-text"><strong>Cliente acessa o link do formulário</strong> — disponível pelo bot, Instagram, linktree ou qualquer canal</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">2</div>
-          <div class="flow-step-text"><strong>Preenche as informações do evento</strong> — tipo, data, número de pessoas, local e serviços desejados</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">3</div>
-          <div class="flow-step-text"><strong>Lead registrado no DataCrazy CRM</strong> — dados organizados automaticamente e responsável notificado</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">4</div>
-          <div class="flow-step-text"><strong>Pré-orçamento gerado</strong> — estimativa inicial processada com base nas informações preenchidas</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">5</div>
-          <div class="flow-step-text"><strong>Cliente recebe confirmação no WhatsApp</strong> — pedido recebido, orçamento completo será enviado em breve</div>
-        </div>
+<!-- ESTRUTURA -->
+<section class="secao">
+  <div class="wrap">
+    <div class="eyebrow blue reveal">Nova estrutura de acessos</div>
+    <h2 class="secao-titulo reveal rd1">Cada público com <em>sua porta de entrada.</em></h2>
+    <p class="secao-intro reveal rd2">Hoje o painel fica em dearsanta.com.br/admin. Separar por subdomínio deixa o sistema mais seguro e organizado para crescer.</p>
+    <div class="dom-grid">
+      <div class="dom-card reveal">
+        <div class="dom-url"><span>dearsanta</span>.com.br</div>
+        <div class="dom-quem">Público</div>
+        <p>O site como é hoje: links de reservas, encomendas, eventos e vagas, usado na bio do Instagram.</p>
       </div>
-
-      <div style="margin-top:1.8rem;">
-        <span class="detail-label">Notificação — responsável interno</span>
-        <div class="wa-label" style="margin-top:0.6rem; margin-bottom:0.5rem;">
-          <div class="wa-dot" style="background:#4A9EFF;"></div>
-          <span style="color:#4A9EFF; font-size:0.7rem; font-weight:500;">Mensagem automática para o responsável</span>
-        </div>
-        <div class="wa-bubble" style="border-left-color:#4A9EFF;">
-          📋 <strong>Novo pedido de orçamento!</strong><br><br>
-          <strong>Cliente:</strong> [Nome] · [WhatsApp]<br>
-          <strong>Evento:</strong> [tipo] · [data] · [nº pessoas]<br>
-          <strong>Local:</strong> [na cafeteria / externo]<br>
-          <strong>Serviços:</strong> [serviços selecionados]<br><br>
-          Pré-orçamento estimado: <strong>R$ [valor]</strong><br>
-          Lead no CRM → <span style="color:var(--gold);">[link do card]</span>
-        </div>
+      <div class="dom-card reveal rd1">
+        <div class="dom-url"><span>admin</span>.dearsanta.com.br</div>
+        <div class="dom-quem">Gestão</div>
+        <p>Painel administrativo: reservas, pedidos, cadastro de produtos, equipe e relatórios.</p>
       </div>
-    </div>
-
-    <div class="detail-right">
-      <span class="detail-label">Formulário de orçamento — campos</span>
-      <div class="form-fields">
-        <div class="form-field"><span class="field-num">01</span><div class="field-line"></div><span class="field-text">Nome completo e contato (WhatsApp)</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">02</span><div class="field-line"></div><span class="field-text">Tipo de evento (aniversário, corporativo, confraternização...)</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">03</span><div class="field-line"></div><span class="field-text">Data e horário desejados</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">04</span><div class="field-line"></div><span class="field-text">Número estimado de convidados</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">05</span><div class="field-line"></div><span class="field-text">Local do evento (na cafeteria ou externo?)</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">06</span><div class="field-line"></div><span class="field-text">Serviços desejados (brunch, coffee break, tortas, cardápio especial)</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">07</span><div class="field-line"></div><span class="field-text">Restrições alimentares nos convidados?</span><span class="field-tag opt">opcional</span></div>
-        <div class="form-field"><span class="field-num">08</span><div class="field-line"></div><span class="field-text">Como nos encontrou? (Instagram, indicação, iFood...)</span><span class="field-tag opt">opcional</span></div>
+      <div class="dom-card reveal">
+        <div class="dom-url"><span>pdv</span>.dearsanta.com.br</div>
+        <div class="dom-quem">Equipe</div>
+        <p>Caixa e salão. Cada funcionário entra com seu login e tudo que ele faz fica registrado.</p>
       </div>
-
-      <div style="margin-top:1.8rem;">
-        <span class="detail-label">Confirmação — mensagem ao cliente</span>
-        <div class="wa-label" style="margin-top:0.6rem; margin-bottom:0.5rem;">
-          <div class="wa-dot"></div>
-          <span style="font-size:0.7rem; font-weight:500; color:#25D366;">Mensagem automática para o cliente</span>
-        </div>
-        <div class="wa-bubble">
-          Oii, <strong>[Nome]</strong>! 🎉<br><br>
-          Recebemos seu pedido de orçamento para o evento — obrigado pelo interesse na <strong>DearSanta Café & Bistrô</strong>!<br><br>
-          Nossa equipe já está analisando tudo e em breve entrará em contato com o orçamento completo. ☕<br><br>
-          Qualquer dúvida, é só responder aqui!
-        </div>
+      <div class="dom-card futuro reveal rd1">
+        <div class="dom-url"><span>cliente</span>.dearsanta.com.br</div>
+        <div class="dom-quem">Reservado para o futuro</div>
+        <p>Área do cliente: histórico de pedidos, pontos e brindes. Endereço já previsto na estrutura.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ DETALHES — ENCOMENDA DE TORTAS ══ -->
-<section id="detalhe-tortas">
-  <div style="padding: 3rem 6rem 0; margin-bottom: 1px;">
-    <span class="section-tag reveal">Solução 03 — detalhamento</span>
-    <h3 class="section-title reveal reveal-delay-1" style="font-size:2rem; margin-bottom:0.5rem;">Encomenda de <em>Tortas</em></h3>
-    <p class="section-desc reveal reveal-delay-2" style="margin-bottom:1.5rem;">Não é um formulário engessado. O cliente navega etapa por etapa, selecionando visualmente — e ao final já sabe exatamente o que pediu e quanto vai pagar.</p>
-  </div>
-  <div class="detail-block reveal">
-    <div class="detail-left">
-      <span class="detail-label">Fluxo do pedido — passo a passo</span>
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-step-num">1</div>
-          <div class="flow-step-text"><strong>Cliente acessa o link da encomenda</strong> — disponível pelo bot, Instagram, linktree ou qualquer canal</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">2</div>
-          <div class="flow-step-text"><strong>Escolhe o sabor</strong> — cards visuais com foto e descrição. Só aparecem os sabores disponíveis.</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">3</div>
-          <div class="flow-step-text"><strong>Escolhe o tamanho</strong> — número de fatias e preço exibidos por opção</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">4</div>
-          <div class="flow-step-text"><strong>Escolhe o formato</strong> — redondo ou retangular (únicos campos personalizáveis)</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">5</div>
-          <div class="flow-step-text"><strong>Informa data de retirada, nome e WhatsApp</strong></div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">6</div>
-          <div class="flow-step-text"><strong>Resumo na tela</strong> — sabor, tamanho, formato, data, total e valor do sinal (50%)</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">7</div>
-          <div class="flow-step-text"><strong>Confirmação via WhatsApp</strong> — resumo + chave Pix para pagamento do sinal de 50%</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">8</div>
-          <div class="flow-step-text"><strong>Pedido registrado automaticamente</strong> — planilha de produção atualizada, João notificado</div>
-        </div>
+<!-- PDV -->
+<section class="secao">
+  <div class="wrap">
+    <div class="eyebrow reveal">O PDV</div>
+    <h2 class="secao-titulo reveal rd1">Rápido no balcão, <em class="verde">completo na gestão.</em></h2>
+    <p class="secao-intro reveal rd2">Pensado para o ritmo do salão da DearSanta e já preparado para estoque, financeiro e emissão fiscal nas próximas fases.</p>
+    <div class="pdv-grid">
+      <div class="pdv-card reveal">
+        <div class="pdv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <h4>Login da equipe</h4>
+        <p>Acesso individual com perfis (atendente, caixa, gerente), cada um vendo só o que precisa.</p>
       </div>
-    </div>
-
-    <div class="detail-right" style="padding: 2rem;">
-      <span class="detail-label" style="display:block; margin-bottom:1rem;">Prévia do formulário interativo</span>
-
-      <!-- Interactive Cake Order Form -->
-      <div id="cake-form" style="background:var(--dark2); border:1px solid var(--border); border-radius:12px; overflow:hidden; font-family:'DM Sans',sans-serif;">
-
-        <!-- Progress bar -->
-        <div style="background:var(--card); padding:1rem 1.25rem; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:0.75rem;">
-          <span style="font-size:0.65rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);">DearSanta</span>
-          <div style="flex:1; height:3px; background:var(--border); border-radius:2px; overflow:hidden;">
-            <div id="cake-progress" style="height:100%; background:var(--gold); border-radius:2px; transition:width 0.4s ease; width:25%;"></div>
-          </div>
-          <span id="cake-step-label" style="font-size:0.7rem; color:var(--muted);">Passo 1 de 4</span>
-        </div>
-
-        <!-- Step 1: Sabor -->
-        <div id="step-sabor" style="padding:1.25rem;">
-          <div style="font-size:0.75rem; color:var(--muted); margin-bottom:0.5rem; letter-spacing:0.06em;">Escolha o sabor</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div class="cake-opt" data-step="sabor" data-val="Chocolate Belga" onclick="selectCake(this,'sabor')" style="background:var(--card); border:1.5px solid var(--border); border-radius:8px; padding:0.9rem 0.75rem; cursor:pointer; transition:all 0.2s; text-align:center;">
-              <div style="font-size:1.3rem; margin-bottom:0.3rem;">🍫</div>
-              <div style="font-size:0.82rem; font-weight:500; color:var(--white);">Chocolate Belga</div>
-              <div style="font-size:0.7rem; color:var(--muted); margin-top:0.15rem;">Ganache & brigadeiro</div>
-            </div>
-            <div class="cake-opt" data-step="sabor" data-val="Red Velvet" onclick="selectCake(this,'sabor')" style="background:var(--card); border:1.5px solid var(--border); border-radius:8px; padding:0.9rem 0.75rem; cursor:pointer; transition:all 0.2s; text-align:center;">
-              <div style="font-size:1.3rem; margin-bottom:0.3rem;">🍰</div>
-              <div style="font-size:0.82rem; font-weight:500; color:var(--white);">Red Velvet</div>
-              <div style="font-size:0.7rem; color:var(--muted); margin-top:0.15rem;">Cream cheese</div>
-            </div>
-            <div class="cake-opt" data-step="sabor" data-val="Limão Siciliano" onclick="selectCake(this,'sabor')" style="background:var(--card); border:1.5px solid var(--border); border-radius:8px; padding:0.9rem 0.75rem; cursor:pointer; transition:all 0.2s; text-align:center;">
-              <div style="font-size:1.3rem; margin-bottom:0.3rem;">🍋</div>
-              <div style="font-size:0.82rem; font-weight:500; color:var(--white);">Limão Siciliano</div>
-              <div style="font-size:0.7rem; color:var(--muted); margin-top:0.15rem;">Merengue suíço</div>
-            </div>
-            <div class="cake-opt" data-step="sabor" data-val="Morango & Chantilly" onclick="selectCake(this,'sabor')" style="background:var(--card); border:1.5px solid var(--border); border-radius:8px; padding:0.9rem 0.75rem; cursor:pointer; transition:all 0.2s; text-align:center;">
-              <div style="font-size:1.3rem; margin-bottom:0.3rem;">🍓</div>
-              <div style="font-size:0.82rem; font-weight:500; color:var(--white);">Morango</div>
-              <div style="font-size:0.7rem; color:var(--muted); margin-top:0.15rem;">Chantilly artesanal</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 2: Tamanho + Formato -->
-        <div id="step-tamanho" style="padding:1.25rem; display:none;">
-          <div style="font-size:0.75rem; color:var(--muted); margin-bottom:0.5rem; letter-spacing:0.06em;">Tamanho</div>
-          <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:1rem;">
-            <div class="cake-opt" data-step="tamanho" data-val="P – 8 fatias" data-price="89" onclick="selectCake(this,'tamanho')" style="background:var(--card); border:1.5px solid var(--border); border-radius:8px; padding:0.7rem 1rem; cursor:pointer; transition:all 0.2s; display:flex; justify-content:space-between; align-items:center;">
-              <div><div style="font-size:0.85rem; font-weight:500; color:var(--white);">Pequena</div><div style="font-size:0.7rem; color:var(--muted);">8 fatias · 15cm</div></div>
-              <div style="font-size:0.9rem; font-weight:500; color:var(--gold);">R$ 89</div>
-            </div>
-            <div class="cake-opt" data-step="tamanho" data-val="M – 15 fatias" data-price="149" onclick="selectCake(this,'tamanho')" style="background:var(--card); border:1.5px solid var(--border); border-radius:8px; padding:0.7rem 1rem; cursor:pointer; transition:all 0.2s; display:flex; justify-content:space-between; align-items:center;">
-              <div><div style="font-size:0.85rem; font-weight:500; color:var(--white);">Média</div><div style="font-size:0.7rem; color:var(--muted);">15 fatias · 20cm</div></div>
-              <div style="font-size:0.9rem; font-weight:500; color:var(--gold);">R$ 149</div>
-            </div>
-            <div class="cake-opt" data-step="tamanho" data-val="G – 25 fatias" data-price="219" onclick="selectCake(this,'tamanho')" style="background:var(--card); border:1.5px solid var(--border); border-radius:8px; padding:0.7rem 1rem; cursor:pointer; transition:all 0.2s; display:flex; justify-content:space-between; align-items:center;">
-              <div><div style="font-size:0.85rem; font-weight:500; color:var(--white);">Grande</div><div style="font-size:0.7rem; color:var(--muted);">25 fatias · 25cm</div></div>
-              <div style="font-size:0.9rem; font-weight:500; color:var(--gold);">R$ 219</div>
-            </div>
-          </div>
-          <div style="font-size:0.75rem; color:var(--muted); margin-bottom:0.5rem; letter-spacing:0.06em;">Formato</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-            <div class="cake-opt" data-step="formato" data-val="Redondo" onclick="selectCake(this,'formato')" style="background:var(--card); border:1.5px solid var(--border); border-radius:8px; padding:0.8rem; cursor:pointer; transition:all 0.2s; text-align:center;">
-              <div style="font-size:1.4rem;">⭕</div>
-              <div style="font-size:0.82rem; font-weight:500; color:var(--white); margin-top:0.3rem;">Redondo</div>
-            </div>
-            <div class="cake-opt" data-step="formato" data-val="Retangular" onclick="selectCake(this,'formato')" style="background:var(--card); border:1.5px solid var(--border); border-radius:8px; padding:0.8rem; cursor:pointer; transition:all 0.2s; text-align:center;">
-              <div style="font-size:1.4rem;">▬</div>
-              <div style="font-size:0.82rem; font-weight:500; color:var(--white); margin-top:0.3rem;">Retangular</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Step 3: Data e contato -->
-        <div id="step-dados" style="padding:1.25rem; display:none;">
-          <div style="font-size:0.75rem; color:var(--muted); margin-bottom:0.8rem; letter-spacing:0.06em;">Data de retirada e contato</div>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <input type="text" placeholder="Seu nome completo" style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.7rem 1rem; font-size:0.85rem; color:var(--white); width:100%; outline:none;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
-            <input type="text" placeholder="WhatsApp (com DDD)" style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.7rem 1rem; font-size:0.85rem; color:var(--white); width:100%; outline:none;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
-            <input type="date" style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.7rem 1rem; font-size:0.85rem; color:var(--muted); width:100%; outline:none;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--border)'">
-          </div>
-        </div>
-
-        <!-- Step 4: Resumo -->
-        <div id="step-resumo" style="padding:1.25rem; display:none;">
-          <div style="font-size:0.75rem; color:var(--muted); margin-bottom:0.8rem; letter-spacing:0.06em;">Resumo do pedido</div>
-          <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden;">
-            <div id="resumo-sabor" style="display:flex; justify-content:space-between; padding:0.65rem 1rem; border-bottom:1px solid var(--border); font-size:0.82rem;"><span style="color:var(--muted);">Sabor</span><span id="r-sabor" style="color:var(--white); font-weight:500;">—</span></div>
-            <div id="resumo-tamanho" style="display:flex; justify-content:space-between; padding:0.65rem 1rem; border-bottom:1px solid var(--border); font-size:0.82rem;"><span style="color:var(--muted);">Tamanho</span><span id="r-tamanho" style="color:var(--white); font-weight:500;">—</span></div>
-            <div id="resumo-formato" style="display:flex; justify-content:space-between; padding:0.65rem 1rem; border-bottom:1px solid var(--border); font-size:0.82rem;"><span style="color:var(--muted);">Formato</span><span id="r-formato" style="color:var(--white); font-weight:500;">—</span></div>
-            <div style="display:flex; justify-content:space-between; padding:0.65rem 1rem; border-bottom:1px solid var(--border); font-size:0.85rem; font-weight:500;"><span style="color:var(--white);">Total</span><span id="r-total" style="color:var(--gold);">—</span></div>
-            <div style="display:flex; justify-content:space-between; padding:0.65rem 1rem; font-size:0.82rem; background:rgba(201,168,76,0.08);"><span style="color:var(--gold);">Sinal via Pix (50%)</span><span id="r-sinal" style="color:var(--gold); font-weight:500;">—</span></div>
-          </div>
-          <div id="confirmar-btn" onclick="confirmarPedido()" style="margin-top:0.75rem; background:var(--gold); color:var(--dark); border-radius:8px; padding:0.8rem; text-align:center; font-size:0.85rem; font-weight:500; cursor:pointer; transition:opacity 0.2s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Confirmar pedido</div>
-        </div>
-
-        <!-- Success -->
-        <div id="step-sucesso" style="padding:1.5rem; display:none; text-align:center;">
-          <div style="font-size:2rem; margin-bottom:0.75rem;">🎂</div>
-          <div style="font-size:0.95rem; font-weight:500; color:var(--white); margin-bottom:0.4rem;">Pedido recebido!</div>
-          <div style="font-size:0.8rem; color:var(--muted); line-height:1.6; margin-bottom:1rem;">Você receberá a confirmação e os dados de pagamento no WhatsApp em instantes.</div>
-          <div onclick="resetForm()" style="font-size:0.75rem; color:var(--gold); cursor:pointer; text-decoration:underline;">Fazer outro pedido</div>
-        </div>
-
-        <!-- WA confirmation message shown after success -->
-        <div id="wa-confirmacao" style="display:none; padding:0 1.25rem 1.25rem;">
-          <div class="wa-label" style="margin-bottom:0.5rem;">
-            <div class="wa-dot"></div>
-            DearSanta · WhatsApp
-          </div>
-          <div class="wa-bubble">
-            Oii! 🎂 Recebemos seu pedido, <strong>[Nome]</strong>!<br><br>
-            <strong>Resumo da encomenda:</strong><br>
-            Sabor: [sabor escolhido]<br>
-            Tamanho: [tamanho] · Formato: [redondo/retangular]<br>
-            Retirada: [data]<br>
-            Valor total: R$ [valor]<br><br>
-            Para confirmar, realize o pagamento do sinal de <strong>50% (R$ [valor do sinal])</strong> via Pix:<br>
-            <span style="color:var(--gold);">Chave: [chave pix]</span><br><br>
-            Após o pagamento, seu pedido entra em produção. ☕
-          </div>
-        </div>
-        <!-- Nav buttons -->
-        <div id="cake-nav" style="padding:0.75rem 1.25rem; border-top:1px solid var(--border); display:flex; gap:8px; justify-content:space-between;">
-          <button id="btn-back" onclick="cakeBack()" style="background:transparent; border:1px solid var(--border); border-radius:8px; padding:0.55rem 1rem; font-size:0.8rem; color:var(--muted); cursor:pointer; display:none;">← Voltar</button>
-          <button id="btn-next" onclick="cakeNext()" style="margin-left:auto; background:var(--gold); border:none; border-radius:8px; padding:0.55rem 1.2rem; font-size:0.8rem; color:var(--dark); font-weight:500; cursor:pointer; opacity:0.4; pointer-events:none;">Próximo →</button>
-        </div>
+      <div class="pdv-card reveal rd1">
+        <div class="pdv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h4>Mapa de mesas</h4>
+        <p>Mesas livres, ocupadas e com conta aberta, além de pedidos de balcão e para viagem.</p>
+      </div>
+      <div class="pdv-card reveal rd2">
+        <div class="pdv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h4>Lançamento em poucos toques</h4>
+        <p>Itens por categoria e busca, com observações e adicionais no próprio pedido.</p>
+      </div>
+      <div class="pdv-card reveal">
+        <div class="pdv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg></div>
+        <h4>Cadastro de produtos</h4>
+        <p>Nome, categoria, preço, foto e variações, com o cardápio organizado do jeito da casa.</p>
+      </div>
+      <div class="pdv-card reveal rd1">
+        <div class="pdv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h4>Dados fiscais por produto</h4>
+        <p>NCM, CFOP, CST/CSOSN, origem e unidade em cada item, prontos para a emissão de nota.</p>
+      </div>
+      <div class="pdv-card reveal rd2">
+        <div class="pdv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+        <h4>Fechamento de conta</h4>
+        <p>Divisão de conta, taxa de serviço e registro da forma de pagamento de cada venda.</p>
+      </div>
+      <div class="pdv-card reveal">
+        <div class="pdv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h4>Histórico por funcionário</h4>
+        <p>Quem abriu a mesa, lançou, alterou ou cancelou cada item, com data e hora.</p>
+      </div>
+      <div class="pdv-card reveal rd1">
+        <div class="pdv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h4>Cancelamento com controle</h4>
+        <p>Cancelar item ou conta exige motivo e, quando definido, aprovação do gerente.</p>
+      </div>
+      <div class="pdv-card reveal rd2">
+        <div class="pdv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+        <h4>Vendas no painel</h4>
+        <p>Vendas do dia, itens mais vendidos e desempenho por funcionário no admin.</p>
       </div>
     </div>
   </div>
 </section>
 
-<script>
-const cakeState = { sabor: null, tamanho: null, formato: null, price: 0 };
-const steps = ['step-sabor','step-tamanho','step-dados','step-resumo'];
-const stepLabels = ['Passo 1 de 4','Passo 2 de 4','Passo 3 de 4','Resumo'];
-let currentStep = 0;
+<!-- PRÉVIA DAS TELAS -->
+<section class="secao" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow blue reveal">Prévia das telas</div>
+    <h2 class="secao-titulo reveal rd1">O PDV <em>no dia a dia.</em></h2>
+    <p class="secao-intro reveal rd2">Telas ilustrativas, navegáveis. O visual final é ajustado junto com a equipe.</p>
 
-function selectCake(el, key) {
-  document.querySelectorAll(`.cake-opt[data-step="${key}"]`).forEach(o => {
-    o.style.borderColor = 'var(--border)';
-    o.style.background = 'var(--card)';
-  });
-  el.style.borderColor = 'var(--gold)';
-  el.style.background = 'rgba(201,168,76,0.08)';
-  cakeState[key] = el.dataset.val;
-  if (key === 'tamanho') cakeState.price = parseInt(el.dataset.price);
-  checkNext();
-}
-
-function checkNext() {
-  const btn = document.getElementById('btn-next');
-  let ok = false;
-  if (currentStep === 0) ok = !!cakeState.sabor;
-  if (currentStep === 1) ok = !!(cakeState.tamanho && cakeState.formato);
-  if (currentStep === 2) ok = true;
-  if (currentStep === 3) ok = false;
-  btn.style.opacity = ok ? '1' : '0.4';
-  btn.style.pointerEvents = ok ? 'auto' : 'none';
-}
-
-function showStep(i) {
-  steps.forEach((s,j) => document.getElementById(s).style.display = j===i ? 'block' : 'none');
-  document.getElementById('btn-back').style.display = i > 0 ? 'block' : 'none';
-  document.getElementById('btn-next').style.display = i < 3 ? 'block' : 'none';
-  document.getElementById('cake-progress').style.width = ((i+1)/4*100) + '%';
-  document.getElementById('cake-step-label').textContent = stepLabels[i];
-  currentStep = i;
-  if (i === 3) {
-    document.getElementById('r-sabor').textContent = cakeState.sabor || '—';
-    document.getElementById('r-tamanho').textContent = cakeState.tamanho || '—';
-    document.getElementById('r-formato').textContent = cakeState.formato || '—';
-    document.getElementById('r-total').textContent = cakeState.price ? 'R$ ' + cakeState.price : '—';
-    document.getElementById('r-sinal').textContent = cakeState.price ? 'R$ ' + Math.round(cakeState.price*0.5) : '—';
-    document.getElementById('btn-next').style.display = 'none';
-  }
-  checkNext();
-}
-
-function cakeNext() { if (currentStep < 3) showStep(currentStep + 1); }
-function cakeBack() { if (currentStep > 0) showStep(currentStep - 1); }
-
-function confirmarPedido() {
-  steps.forEach(s => document.getElementById(s).style.display = 'none');
-  document.getElementById('step-sucesso').style.display = 'block';
-  document.getElementById('wa-confirmacao').style.display = 'block';
-  document.getElementById('cake-nav').style.display = 'none';
-  document.getElementById('cake-progress').style.width = '100%';
-  document.getElementById('cake-step-label').textContent = 'Pedido confirmado';
-}
-
-function resetForm() {
-  cakeState.sabor = null; cakeState.tamanho = null; cakeState.formato = null; cakeState.price = 0;
-  document.querySelectorAll('.cake-opt').forEach(o => {
-    o.style.borderColor = 'var(--border)';
-    o.style.background = 'var(--card)';
-  });
-  document.getElementById('step-sucesso').style.display = 'none';
-  document.getElementById('wa-confirmacao').style.display = 'none';
-  document.getElementById('cake-nav').style.display = 'flex';
-  showStep(0);
-}
-</script>
-
-<!-- ══ DETALHES — PESQUISA NPS ══ -->
-<section id="detalhe-nps">
-  <div style="padding: 3rem 6rem 0; margin-bottom: 1px;">
-    <span class="section-tag reveal">Solução 04 — detalhamento</span>
-    <h3 class="section-title reveal reveal-delay-1" style="font-size:2rem; margin-bottom:0.5rem;">Pesquisa de <em>Satisfação</em></h3>
-    <p class="section-desc reveal reveal-delay-2" style="margin-bottom:1.5rem;">O cliente avalia da forma que preferir — 3 caminhos diferentes, todos capturados automaticamente.</p>
-  </div>
-  <div class="detail-block reveal">
-    <div class="detail-left">
-      <span class="detail-label">Como a coleta acontece</span>
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-step-num">1</div>
-          <div class="flow-step-text"><strong>No caixa</strong> — atendente registra ou confirma o contato do cliente no sistema</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">2</div>
-          <div class="flow-step-text"><strong>2 horas após a visita</strong> — n8n dispara mensagem personalizada via WhatsApp com 3 opções de avaliação</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">3</div>
-          <div class="flow-step-text"><strong>Cliente escolhe como prefere responder</strong> — formulário próprio, Google ou direto no WhatsApp</div>
-        </div>
-      </div>
-
-      <div style="margin-top:2rem;">
-        <span class="detail-label">Mensagem enviada ao cliente</span>
-        <div class="wa-label" style="margin-top:0.8rem;">
-          <div class="wa-dot"></div>
-          DearSanta · WhatsApp
-        </div>
-        <div class="wa-bubble" style="margin-top:0.6rem;">
-          Oii! 👋 Aqui é a equipe <strong>DearSanta</strong>.<br><br>
-          Agradecemos muito sua visita à nossa cafeteria! Sua opinião é muito importante para que a gente possa melhorar cada vez mais a experiência e o que oferecemos pra vocês. ☕<br><br>
-          Como prefere avaliar?<br>
-          <span style="color:var(--gold);">📋 Formulário rápido</span><br>
-          <span style="color:var(--gold);">⭐ Avaliação no Google</span><br>
-          <span style="color:var(--gold);">💬 Responder aqui mesmo</span>
-        </div>
-      </div>
+    <div class="pv-tabs reveal rd2" id="pv-tabs">
+      <button class="pv-tab on"><i>1</i>Login</button>
+      <button class="pv-tab"><i>2</i>Mesas</button>
+      <button class="pv-tab"><i>3</i>Pedido</button>
+      <button class="pv-tab"><i>4</i>Conta</button>
+      <button class="pv-tab"><i>5</i>Pagamento</button>
+      <button class="pv-tab"><i>6</i>Finalizado</button>
+      <button class="pv-tab"><i>7</i>Caixa</button>
     </div>
 
-    <div class="detail-right" style="display:flex; flex-direction:column; gap:1.5rem;">
-      <span class="detail-label">3 formas de avaliação</span>
+    <div class="pv-device reveal rd2">
+      <div class="pv-stage" id="pv-stage">
+        <div class="pv-canvas" id="pv-canvas">
 
-      <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; border-left: 3px solid var(--gold);">
-        <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem;">Opção 01</div>
-        <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); margin-bottom:0.5rem;">Formulário próprio</div>
-        <div style="font-size:0.8rem; color:var(--muted); line-height:1.6;">Criado via Lovable com a identidade da DearSanta. Perguntas: NPS (0–10), avaliação do atendimento (1–5 ⭐), avaliação dos produtos (1–5 ⭐) e campo aberto para sugestões. Respostas vão direto para o Google Sheets.</div>
-      </div>
-
-      <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; border-left: 3px solid #4A9EFF;">
-        <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:#4A9EFF; margin-bottom:0.5rem;">Opção 02</div>
-        <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); margin-bottom:0.5rem;">Avaliação no Google Meu Negócio</div>
-        <div style="font-size:0.8rem; color:var(--muted); line-height:1.6;">Link direto para a página de avaliações do Google. Aumenta o número de reviews públicos da DearSanta — impacta diretamente no rankeamento local e na decisão de novos clientes.</div>
-      </div>
-
-      <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; border-left: 3px solid #25D366;">
-        <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:#25D366; margin-bottom:0.5rem;">Opção 03</div>
-        <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); margin-bottom:0.5rem;">Resposta no próprio WhatsApp</div>
-        <div style="font-size:0.8rem; color:var(--muted); line-height:1.6;">Cliente simplesmente responde a mensagem com o que achou. O n8n captura a resposta, registra no Sheets e, se detectar sentimento negativo, aciona o alerta imediato para João.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ DETALHES — PROCESSO SELETIVO ══ -->
-<section id="detalhe-selecao">
-  <div style="padding: 3rem 6rem 0; margin-bottom: 1px;">
-    <span class="section-tag reveal">Solução 05 — detalhamento</span>
-    <h3 class="section-title reveal reveal-delay-1" style="font-size:2rem; margin-bottom:1.5rem;">Processo <em>Seletivo</em></h3>
-  </div>
-  <div class="detail-block reveal">
-    <div class="detail-left">
-      <span class="detail-label">Fluxo — do candidato ao pipeline</span>
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-step-num">1</div>
-          <div class="flow-step-text"><strong>Candidato acessa o link do formulário</strong> — disponível pelo bot, Instagram, linktree ou qualquer canal</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">2</div>
-          <div class="flow-step-text"><strong>Preenche o formulário pré-qualificatório</strong> — dados, experiência, disponibilidade e motivação</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">3</div>
-          <div class="flow-step-text"><strong>Card criado automaticamente no DataCrazy</strong> — candidato organizado no pipeline com todos os dados</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">4</div>
-          <div class="flow-step-text"><strong>Responsável notificado</strong> — alerta automático com resumo do candidato e link do card no CRM</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">5</div>
-          <div class="flow-step-text"><strong>Candidato recebe confirmação</strong> — mensagem automática de recebimento via WhatsApp</div>
-        </div>
-      </div>
-
-      <div style="margin-top:1.8rem;">
-        <span class="detail-label">Notificação — responsável interno</span>
-        <div class="wa-label" style="margin-top:0.6rem; margin-bottom:0.5rem;">
-          <div class="wa-dot" style="background:#4A9EFF;"></div>
-          <span style="color:#4A9EFF; font-size:0.7rem; font-weight:500;">Mensagem automática para o responsável</span>
-        </div>
-        <div class="wa-bubble" style="border-left-color:#4A9EFF;">
-          👤 <strong>Nova candidatura recebida!</strong><br><br>
-          <strong>Nome:</strong> [Nome] · [WhatsApp]<br>
-          <strong>Vaga:</strong> [vaga de interesse]<br>
-          <strong>Disponibilidade:</strong> [horários]<br>
-          <strong>Experiência:</strong> [tempo] em [área]<br>
-          <strong>Início disponível:</strong> [data]<br><br>
-          Card criado no CRM → <span style="color:var(--gold);">[link do card]</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="detail-right">
-      <span class="detail-label">Formulário pré-qualificatório</span>
-      <div class="form-fields">
-        <div class="form-field"><span class="field-num">01</span><div class="field-line"></div><span class="field-text">Nome completo e WhatsApp</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">02</span><div class="field-line"></div><span class="field-text">Qual vaga te interessa? (atendimento, cozinha, caixa)</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">03</span><div class="field-line"></div><span class="field-text">Disponibilidade de horários (manhã, tarde, noite, fins de semana)</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">04</span><div class="field-line"></div><span class="field-text">Tem experiência em cafeteria, restaurante ou atendimento ao público?</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">05</span><div class="field-line"></div><span class="field-text">Quanto tempo de experiência? (em meses ou anos)</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">06</span><div class="field-line"></div><span class="field-text">Por que quer trabalhar na DearSanta? (texto livre)</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">07</span><div class="field-line"></div><span class="field-text">Mora próximo? Tem facilidade de locomoção?</span><span class="field-tag opt">opcional</span></div>
-        <div class="form-field"><span class="field-num">08</span><div class="field-line"></div><span class="field-text">Pode começar em qual data?</span><span class="field-tag obrig">obrigatório</span></div>
-        <div class="form-field"><span class="field-num">09</span><div class="field-line"></div><span class="field-text">Como soube da vaga? (Instagram, indicação, outro)</span><span class="field-tag opt">opcional</span></div>
-      </div>
-
-      <div style="margin-top:1.8rem;">
-        <span class="detail-label">Confirmação — mensagem ao candidato</span>
-        <div class="wa-label" style="margin-top:0.6rem; margin-bottom:0.5rem;">
-          <div class="wa-dot"></div>
-          <span style="font-size:0.7rem; font-weight:500; color:#25D366;">Mensagem automática para o candidato</span>
-        </div>
-        <div class="wa-bubble">
-          Oii, <strong>[Nome]</strong>! 👋<br><br>
-          Recebemos sua candidatura para a vaga de <strong>[vaga]</strong> na DearSanta Café & Bistrô — muito obrigado pelo interesse!<br><br>
-          Nossa equipe está analisando o seu perfil e em breve entraremos em contato com o próximo passo. ☕<br><br>
-          Qualquer dúvida, é só responder aqui!
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ DETALHES — SISTEMA DE RESERVAS ══ -->
-<section id="detalhe-reservas">
-  <div style="padding: 3rem 6rem 0; margin-bottom: 1px;">
-    <span class="section-tag reveal">Solução 06 — detalhamento</span>
-    <h3 class="section-title reveal reveal-delay-1" style="font-size:2rem; margin-bottom:0.5rem;">Sistema de <em>Reservas Próprio</em></h3>
-    <p class="section-desc reveal reveal-delay-2" style="margin-bottom:1.5rem;">Um app desenvolvido especificamente para a DearSanta — sem depender de plataformas externas, com a cara do negócio e controle total na mão do João.</p>
-  </div>
-  <div class="detail-block reveal">
-    <div class="detail-left">
-      <span class="detail-label">Como o cliente reserva</span>
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-step-num">1</div>
-          <div class="flow-step-text"><strong>Cliente acessa o link do app de reservas</strong> — disponível pelo bot, Instagram, linktree ou qualquer canal</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">2</div>
-          <div class="flow-step-text"><strong>Acessa o app de reservas da DearSanta</strong> — visualiza o mapa de mesas, datas disponíveis e horários</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">3</div>
-          <div class="flow-step-text"><strong>Escolhe mesa, data, horário e número de pessoas</strong> — só aparecem os slots realmente disponíveis</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">4</div>
-          <div class="flow-step-text"><strong>Preenche nome e WhatsApp</strong> para finalizar a reserva</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">5</div>
-          <div class="flow-step-text"><strong>Confirmação automática enviada imediatamente via WhatsApp</strong> com todos os detalhes da reserva</div>
-        </div>
-      </div>
-
-      <div style="margin-top:1.8rem;">
-        <span class="detail-label">Confirmação — mensagem ao cliente</span>
-        <div class="wa-label" style="margin-top:0.6rem; margin-bottom:0.5rem;">
-          <div class="wa-dot"></div>
-          <span style="font-size:0.7rem; font-weight:500; color:#25D366;">Mensagem automática para o cliente</span>
-        </div>
-        <div class="wa-bubble">
-          Oii, <strong>[Nome]</strong>! 🎉<br><br>
-          Sua reserva na <strong>DearSanta Café & Bistrô</strong> está confirmada!<br><br>
-          📅 <strong>Data:</strong> [data]<br>
-          🕐 <strong>Horário:</strong> [horário]<br>
-          🪑 <strong>Mesa:</strong> [número/localização]<br>
-          👥 <strong>Pessoas:</strong> [número]<br><br>
-          Qualquer dúvida ou se precisar alterar, é só responder aqui. Até lá! ☕
-        </div>
-      </div>
-
-      <div style="margin-top:1.8rem;">
-        <span class="detail-label">Painel do João</span>
-        <div class="flow-steps">
-          <div class="flow-step">
-            <div class="flow-step-num">→</div>
-            <div class="flow-step-text"><strong>Visão de todas as reservas do dia</strong> em tempo real — nome, mesa, horário, número de pessoas</div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step-num">→</div>
-            <div class="flow-step-text"><strong>Bloquear mesas ou horários</strong> com um clique — para eventos, manutenção ou preferência</div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step-num">→</div>
-            <div class="flow-step-text"><strong>Cancelar ou reagendar</strong> direto no painel com notificação automática ao cliente</div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step-num">→</div>
-            <div class="flow-step-text"><strong>Histórico de clientes</strong> — frequência de visita e preferências de mesa ao longo do tempo</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="detail-right" style="display:flex; flex-direction:column; gap:1rem;">
-      <span class="detail-label">Prévia visual do app</span>
-
-      <!-- App mockup -->
-      <div style="background:var(--dark2); border:1px solid var(--border); border-radius:12px; overflow:hidden;">
-        <!-- App header -->
-        <div style="background:var(--card); padding:0.9rem 1.2rem; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
-          <div>
-            <div style="font-family:'Playfair Display',serif; font-size:0.85rem; font-weight:700; color:var(--white);">DearSanta</div>
-            <div style="font-size:0.65rem; color:var(--muted);">Reservar uma mesa</div>
-          </div>
-          <div style="font-size:0.65rem; color:var(--gold); letter-spacing:0.06em;">CAFÉ & BISTRÔ</div>
-        </div>
-
-        <!-- Date picker strip -->
-        <div style="padding:0.8rem 1.2rem; border-bottom:1px solid var(--border);">
-          <div style="font-size:0.65rem; color:var(--muted); margin-bottom:0.5rem; letter-spacing:0.06em;">Escolha a data</div>
-          <div style="display:flex; gap:6px; overflow:hidden;">
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.7rem; text-align:center; min-width:44px;">
-              <div style="font-size:0.6rem; color:var(--muted);">sex</div>
-              <div style="font-size:0.85rem; font-weight:500; color:var(--white);">13</div>
-            </div>
-            <div style="background:var(--gold); border-radius:8px; padding:0.4rem 0.7rem; text-align:center; min-width:44px;">
-              <div style="font-size:0.6rem; color:var(--dark); font-weight:500;">sáb</div>
-              <div style="font-size:0.85rem; font-weight:700; color:var(--dark);">14</div>
-            </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.7rem; text-align:center; min-width:44px;">
-              <div style="font-size:0.6rem; color:var(--muted);">dom</div>
-              <div style="font-size:0.85rem; font-weight:500; color:var(--white);">15</div>
-            </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.7rem; text-align:center; min-width:44px;">
-              <div style="font-size:0.6rem; color:var(--muted);">seg</div>
-              <div style="font-size:0.85rem; font-weight:500; color:var(--white);">16</div>
-            </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.4rem 0.7rem; text-align:center; min-width:44px;">
-              <div style="font-size:0.6rem; color:var(--muted);">ter</div>
-              <div style="font-size:0.85rem; font-weight:500; color:var(--white);">17</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Table map -->
-        <div style="padding:0.8rem 1.2rem; border-bottom:1px solid var(--border);">
-          <div style="font-size:0.65rem; color:var(--muted); margin-bottom:0.6rem; letter-spacing:0.06em;">Mapa de mesas — sáb 14/06 · 20h</div>
-          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:6px;">
-            <div style="background:rgba(201,168,76,0.12); border:1.5px solid var(--gold); border-radius:6px; padding:0.5rem; text-align:center;">
-              <div style="font-size:0.7rem; font-weight:500; color:var(--gold);">M1</div>
-              <div style="font-size:0.55rem; color:var(--gold);">2 pessoas</div>
-            </div>
-            <div style="background:rgba(231,72,86,0.1); border:1px solid rgba(231,72,86,0.4); border-radius:6px; padding:0.5rem; text-align:center;">
-              <div style="font-size:0.7rem; font-weight:500; color:#E74856;">M2</div>
-              <div style="font-size:0.55rem; color:#E74856;">ocupada</div>
-            </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:6px; padding:0.5rem; text-align:center;">
-              <div style="font-size:0.7rem; font-weight:500; color:var(--white);">M3</div>
-              <div style="font-size:0.55rem; color:var(--muted);">4 pessoas</div>
-            </div>
-            <div style="background:rgba(231,72,86,0.1); border:1px solid rgba(231,72,86,0.4); border-radius:6px; padding:0.5rem; text-align:center;">
-              <div style="font-size:0.7rem; font-weight:500; color:#E74856;">M4</div>
-              <div style="font-size:0.55rem; color:#E74856;">ocupada</div>
-            </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:6px; padding:0.5rem; text-align:center;">
-              <div style="font-size:0.7rem; font-weight:500; color:var(--white);">M5</div>
-              <div style="font-size:0.55rem; color:var(--muted);">6 pessoas</div>
-            </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:6px; padding:0.5rem; text-align:center;">
-              <div style="font-size:0.7rem; font-weight:500; color:var(--white);">M6</div>
-              <div style="font-size:0.55rem; color:var(--muted);">2 pessoas</div>
-            </div>
-            <div style="background:rgba(231,72,86,0.1); border:1px solid rgba(231,72,86,0.4); border-radius:6px; padding:0.5rem; text-align:center;">
-              <div style="font-size:0.7rem; font-weight:500; color:#E74856;">M7</div>
-              <div style="font-size:0.55rem; color:#E74856;">ocupada</div>
-            </div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:6px; padding:0.5rem; text-align:center;">
-              <div style="font-size:0.7rem; font-weight:500; color:var(--white);">M8</div>
-              <div style="font-size:0.55rem; color:var(--muted);">4 pessoas</div>
-            </div>
-          </div>
-          <div style="display:flex; gap:1rem; margin-top:0.6rem;">
-            <div style="display:flex; align-items:center; gap:4px;"><div style="width:8px;height:8px;border-radius:2px;background:var(--gold);"></div><span style="font-size:0.6rem; color:var(--muted);">Selecionada</span></div>
-            <div style="display:flex; align-items:center; gap:4px;"><div style="width:8px;height:8px;border-radius:2px;background:var(--card);border:1px solid var(--border)"></div><span style="font-size:0.6rem; color:var(--muted);">Disponível</span></div>
-            <div style="display:flex; align-items:center; gap:4px;"><div style="width:8px;height:8px;border-radius:2px;background:rgba(231,72,86,0.2);"></div><span style="font-size:0.6rem; color:var(--muted);">Ocupada</span></div>
-          </div>
-        </div>
-
-        <!-- CTA -->
-        <div style="padding:0.8rem 1.2rem;">
-          <div style="display:flex; gap:8px; margin-bottom:0.5rem;">
-            <div style="flex:1; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:0.45rem 0.7rem; font-size:0.75rem; color:var(--white);">Mesa 1 · 2 pessoas</div>
-            <div style="flex:1; background:var(--card); border:1px solid var(--border); border-radius:6px; padding:0.45rem 0.7rem; font-size:0.75rem; color:var(--muted);">20h00</div>
-          </div>
-          <div style="background:var(--gold); border-radius:8px; padding:0.6rem; text-align:center; font-size:0.8rem; font-weight:500; color:var(--dark); cursor:default;">Confirmar reserva</div>
-        </div>
-      </div>
-
-      <!-- Admin panel mockup -->
-      <span class="detail-label" style="display:block; margin-top:0.5rem; margin-bottom:0.8rem;">Painel do João</span>
-      <div style="background:var(--dark2); border:1px solid var(--border); border-radius:12px; overflow:hidden;">
-        <!-- Admin header -->
-        <div style="background:var(--card); padding:0.75rem 1.2rem; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
-          <div style="font-size:0.8rem; font-weight:500; color:var(--white);">Painel de reservas</div>
-          <div style="background:var(--gold-dim); border:1px solid var(--border); border-radius:6px; padding:0.2rem 0.7rem; font-size:0.65rem; color:var(--gold);">sáb 14/06</div>
-        </div>
-
-        <!-- Today's reservations list -->
-        <div style="padding:0.75rem 1.2rem; border-bottom:1px solid var(--border);">
-          <div style="font-size:0.65rem; color:var(--muted); margin-bottom:0.6rem; letter-spacing:0.06em;">Reservas do dia — 4 confirmadas</div>
-          <div style="display:flex; flex-direction:column; gap:5px;">
-            <div style="background:var(--card); border-radius:6px; padding:0.5rem 0.75rem; display:flex; align-items:center; justify-content:space-between;">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <div style="width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;"></div>
-                <div>
-                  <div style="font-size:0.78rem; font-weight:500; color:var(--white);">Ana Silva</div>
-                  <div style="font-size:0.65rem; color:var(--muted);">Mesa 1 · 2 pessoas</div>
+          <!-- 1 LOGIN -->
+          <div class="pv-screen on">
+            <div class="pv-login">
+              <div class="pv-brand">
+                <div><div class="bn">DearSanta</div><div class="bs">Café &amp; Bistrô · PDV</div></div>
+                <div><div class="bt num">14:02</div><div class="bd">Terça-feira, 1 de dezembro</div></div>
+              </div>
+              <div class="pv-auth">
+                <div class="pv-h" style="font-size:24px">Quem está no turno?</div>
+                <div class="pv-muted" style="margin-top:4px">Selecione seu perfil e digite seu PIN</div>
+                <div class="pv-ops" id="pv-ops">
+                  <div class="pv-op on"><div class="ic"><svg><use href="#i-user"/></svg></div><b>Ana</b><span>Atendente</span></div>
+                  <div class="pv-op"><div class="ic"><svg><use href="#i-user"/></svg></div><b>Bruno</b><span>Atendente</span></div>
+                  <div class="pv-op"><div class="ic"><svg><use href="#i-user"/></svg></div><b>Carla</b><span>Caixa</span></div>
+                  <div class="pv-op"><div class="ic"><svg><use href="#i-user"/></svg></div><b>Gerência</b><span>Gerente</span></div>
+                </div>
+                <div class="pv-dots" id="pv-dots"><i class="f"></i><i class="f"></i><i></i><i></i></div>
+                <div class="pv-keys">
+                  <button class="pv-key" data-k>1</button><button class="pv-key" data-k>2</button><button class="pv-key" data-k>3</button>
+                  <button class="pv-key" data-k>4</button><button class="pv-key" data-k>5</button><button class="pv-key" data-k>6</button>
+                  <button class="pv-key" data-k>7</button><button class="pv-key" data-k>8</button><button class="pv-key" data-k>9</button>
+                  <button class="pv-key sm" data-clear>Limpar</button><button class="pv-key" data-k>0</button><button class="pv-key sm" data-del><svg><use href="#i-del"/></svg></button>
                 </div>
               </div>
-              <div style="font-size:0.75rem; color:var(--muted);">19h00</div>
             </div>
-            <div style="background:var(--card); border-radius:6px; padding:0.5rem 0.75rem; display:flex; align-items:center; justify-content:space-between;">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <div style="width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;"></div>
-                <div>
-                  <div style="font-size:0.78rem; font-weight:500; color:var(--white);">Carlos Mota</div>
-                  <div style="font-size:0.65rem; color:var(--muted);">Mesa 3 · 4 pessoas</div>
+          </div>
+
+          <!-- 2 MESAS -->
+          <div class="pv-screen">
+            <div class="pv-rail"><div class="pv-logo">DS</div>
+              <div class="pv-ni on"><svg><use href="#i-grid"/></svg>Mesas</div>
+              <div class="pv-ni"><svg><use href="#i-bag"/></svg>Balcão</div>
+              <div class="pv-ni"><svg><use href="#i-list"/></svg>Pedidos</div>
+              <div class="pv-ni"><svg><use href="#i-wallet"/></svg>Caixa</div>
+              <div class="pv-sp"></div><div class="pv-ni"><svg><use href="#i-logout"/></svg>Sair</div></div>
+            <div class="pv-main">
+              <div class="pv-top"><div class="pv-tl"><span class="pv-title">Mesas</span><span class="pv-sub">Salão principal</span></div>
+                <div class="pv-tr"><span class="pv-time"><svg><use href="#i-clock"/></svg>15:42</span><div class="pv-acc"><span class="ic"><svg><use href="#i-user"/></svg></span><b>Ana</b><span>Atendente</span></div></div></div>
+              <div class="pv-body"><div class="pv-col pv-grow">
+                <div class="pv-toolbar">
+                  <div class="pv-seg"><span class="on">Salão</span><span>Varanda</span><span>Balcão</span></div>
+                  <div class="pv-legend"><span><i class="d-livre"></i>6 livres</span><span><i class="d-ocup"></i>5 ocupadas</span><span><i class="d-conta"></i>1 conta pedida</span></div>
+                  <button class="pv-btn pri"><svg><use href="#i-plus"/></svg>Pedido balcão</button>
+                </div>
+                <div class="pv-tables">
+                  <div class="pv-tb ocup"><div class="pv-tb-h"><b>Mesa 1</b><span><svg><use href="#i-users"/></svg>2</span></div><div class="pv-tb-v num">R$ 46,00</div><div class="pv-tb-f"><span>18 min</span><span>Bruno</span></div></div>
+                  <div class="pv-tb"><div class="pv-tb-h"><b>Mesa 2</b><span><svg><use href="#i-users"/></svg>2</span></div><div class="pv-tb-free">Livre</div></div>
+                  <div class="pv-tb ocup"><div class="pv-tb-h"><b>Mesa 3</b><span><svg><use href="#i-users"/></svg>4</span></div><div class="pv-tb-v num">R$ 132,50</div><div class="pv-tb-f"><span>51 min</span><span>Ana</span></div></div>
+                  <div class="pv-tb"><div class="pv-tb-h"><b>Mesa 4</b><span><svg><use href="#i-users"/></svg>4</span></div><div class="pv-tb-free">Livre</div></div>
+                  <div class="pv-tb conta"><div class="pv-tb-h"><b>Mesa 5</b><span><svg><use href="#i-users"/></svg>2</span></div><div><span class="pv-tag">Conta pedida</span><div class="pv-tb-v num" style="margin-top:4px">R$ 89,50</div></div><div class="pv-tb-f"><span>64 min</span><span>Bruno</span></div></div>
+                  <div class="pv-tb"><div class="pv-tb-h"><b>Mesa 6</b><span><svg><use href="#i-users"/></svg>6</span></div><div class="pv-tb-free">Livre</div></div>
+                  <div class="pv-tb ocup sel" data-go="2"><div class="pv-tb-h"><b>Mesa 7</b><span><svg><use href="#i-users"/></svg>4</span></div><div class="pv-tb-v num">R$ 107,00</div><div class="pv-tb-f"><span>32 min</span><span>Ana</span></div></div>
+                  <div class="pv-tb"><div class="pv-tb-h"><b>Mesa 8</b><span><svg><use href="#i-users"/></svg>2</span></div><div class="pv-tb-free">Livre</div></div>
+                  <div class="pv-tb ocup"><div class="pv-tb-h"><b>Mesa 9</b><span><svg><use href="#i-users"/></svg>2</span></div><div class="pv-tb-v num">R$ 21,00</div><div class="pv-tb-f"><span>9 min</span><span>Bruno</span></div></div>
+                  <div class="pv-tb"><div class="pv-tb-h"><b>Mesa 10</b><span><svg><use href="#i-users"/></svg>4</span></div><div class="pv-tb-free">Livre</div></div>
+                  <div class="pv-tb ocup"><div class="pv-tb-h"><b>Mesa 11</b><span><svg><use href="#i-users"/></svg>6</span></div><div class="pv-tb-v num">R$ 168,00</div><div class="pv-tb-f"><span>25 min</span><span>Ana</span></div></div>
+                  <div class="pv-tb"><div class="pv-tb-h"><b>Mesa 12</b><span><svg><use href="#i-users"/></svg>2</span></div><div class="pv-tb-free">Livre</div></div>
+                </div>
+              </div></div>
+            </div>
+          </div>
+
+          <!-- 3 PEDIDO -->
+          <div class="pv-screen">
+            <div class="pv-rail"><div class="pv-logo">DS</div>
+              <div class="pv-ni on"><svg><use href="#i-grid"/></svg>Mesas</div>
+              <div class="pv-ni"><svg><use href="#i-bag"/></svg>Balcão</div>
+              <div class="pv-ni"><svg><use href="#i-list"/></svg>Pedidos</div>
+              <div class="pv-ni"><svg><use href="#i-wallet"/></svg>Caixa</div>
+              <div class="pv-sp"></div><div class="pv-ni"><svg><use href="#i-logout"/></svg>Sair</div></div>
+            <div class="pv-main">
+              <div class="pv-top"><div class="pv-tl"><button class="pv-back" data-go="1"><svg><use href="#i-back"/></svg></button><span class="pv-title">Mesa 7</span><span class="pv-sub">4 pessoas · aberta há 32 min</span></div>
+                <div class="pv-tr"><span class="pv-time"><svg><use href="#i-clock"/></svg>15:42</span><div class="pv-acc"><span class="ic"><svg><use href="#i-user"/></svg></span><b>Ana</b><span>Atendente</span></div></div></div>
+              <div class="pv-body">
+                <div class="pv-cats">
+                  <div class="pv-cat on">Cafés<span>8</span></div>
+                  <div class="pv-cat">Gelados<span>7</span></div>
+                  <div class="pv-cat">Bebidas<span>6</span></div>
+                  <div class="pv-cat">Doces<span>9</span></div>
+                  <div class="pv-cat">Salgados<span>6</span></div>
+                  <div class="pv-cat">Bistrô<span>7</span></div>
+                </div>
+                <div class="pv-col pv-grow">
+                  <div class="pv-search"><svg><use href="#i-search"/></svg>Buscar item</div>
+                  <div class="pv-prods">
+                    <div class="pv-prod"><div class="pv-prod-n">Espresso</div><div class="pv-prod-f"><span class="num">R$ 7,00</span><i><svg><use href="#i-plus"/></svg></i></div></div>
+                    <div class="pv-prod"><div class="pv-prod-n">Espresso duplo</div><div class="pv-prod-f"><span class="num">R$ 10,00</span><i><svg><use href="#i-plus"/></svg></i></div></div>
+                    <div class="pv-prod"><span class="pv-badge">2</span><div class="pv-prod-n">Cappuccino italiano</div><div class="pv-prod-f"><span class="num">R$ 14,00</span><i><svg><use href="#i-plus"/></svg></i></div></div>
+                    <div class="pv-prod"><div class="pv-prod-n">Cappuccino brasileiro</div><div class="pv-prod-f"><span class="num">R$ 13,00</span><i><svg><use href="#i-plus"/></svg></i></div></div>
+                    <div class="pv-prod"><span class="pv-badge">1</span><div class="pv-prod-n">Latte</div><div class="pv-prod-f"><span class="num">R$ 13,00</span><i><svg><use href="#i-plus"/></svg></i></div></div>
+                    <div class="pv-prod"><div class="pv-prod-n">Mocaccino</div><div class="pv-prod-f"><span class="num">R$ 15,00</span><i><svg><use href="#i-plus"/></svg></i></div></div>
+                    <div class="pv-prod"><div class="pv-prod-n">Cinnamon coffee</div><div class="pv-prod-f"><span class="num">R$ 14,00</span><i><svg><use href="#i-plus"/></svg></i></div></div>
+                    <div class="pv-prod"><div class="pv-prod-n">Carioca</div><div class="pv-prod-f"><span class="num">R$ 8,00</span><i><svg><use href="#i-plus"/></svg></i></div></div>
+                    <div class="pv-prod"><div class="pv-prod-n">Ristretto</div><div class="pv-prod-f"><span class="num">R$ 8,00</span><i><svg><use href="#i-plus"/></svg></i></div></div>
+                  </div>
+                </div>
+                <div class="pv-card pv-cmd">
+                  <div class="pv-cmd-h"><b>Comanda</b><span class="pv-muted">5 itens · 6 un.</span></div>
+                  <div class="pv-items">
+                    <div class="pv-it"><div class="pv-it-q">2×</div><div class="pv-it-m"><b>Cappuccino italiano</b><small><svg><use href="#i-note"/></svg>1 sem açúcar</small></div><div class="pv-it-r"><b class="num">28,00</b><span class="st sent">na cozinha</span></div></div>
+                    <div class="pv-it"><div class="pv-it-q">1×</div><div class="pv-it-m"><b>Latte</b></div><div class="pv-it-r"><b class="num">13,00</b><span class="st sent">na cozinha</span></div></div>
+                    <div class="pv-it"><div class="pv-it-q">1×</div><div class="pv-it-m"><b>Croissant</b></div><div class="pv-it-r"><b class="num">12,00</b><span class="st sent">na cozinha</span></div></div>
+                    <div class="pv-it"><div class="pv-it-q">1×</div><div class="pv-it-m"><b>Fatia de Pavlova</b></div><div class="pv-it-r"><b class="num">22,00</b><span class="st new">novo</span></div></div>
+                    <div class="pv-it"><div class="pv-it-q">1×</div><div class="pv-it-m"><b>Croque Monsieur</b><small><svg><use href="#i-note"/></svg>sem mostarda</small></div><div class="pv-it-r"><b class="num">32,00</b><span class="st new">novo</span></div></div>
+                  </div>
+                  <div class="pv-cmd-f">
+                    <div class="pv-row"><span>Subtotal</span><b class="num">R$ 107,00</b></div>
+                    <div class="pv-btns"><button class="pv-btn" data-go="3">Ver conta</button><button class="pv-btn pri"><svg><use href="#i-send"/></svg>Enviar 2 itens</button></div>
+                  </div>
                 </div>
               </div>
-              <div style="font-size:0.75rem; color:var(--muted);">20h00</div>
             </div>
-            <div style="background:var(--card); border-radius:6px; padding:0.5rem 0.75rem; display:flex; align-items:center; justify-content:space-between;">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <div style="width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;"></div>
-                <div>
-                  <div style="font-size:0.78rem; font-weight:500; color:var(--white);">Família Pereira</div>
-                  <div style="font-size:0.65rem; color:var(--muted);">Mesa 5 · 6 pessoas</div>
+          </div>
+
+          <!-- 4 CONTA -->
+          <div class="pv-screen">
+            <div class="pv-rail"><div class="pv-logo">DS</div>
+              <div class="pv-ni on"><svg><use href="#i-grid"/></svg>Mesas</div>
+              <div class="pv-ni"><svg><use href="#i-bag"/></svg>Balcão</div>
+              <div class="pv-ni"><svg><use href="#i-list"/></svg>Pedidos</div>
+              <div class="pv-ni"><svg><use href="#i-wallet"/></svg>Caixa</div>
+              <div class="pv-sp"></div><div class="pv-ni"><svg><use href="#i-logout"/></svg>Sair</div></div>
+            <div class="pv-main">
+              <div class="pv-top"><div class="pv-tl"><button class="pv-back" data-go="2"><svg><use href="#i-back"/></svg></button><span class="pv-title">Conta da Mesa 7</span><span class="pv-sub">Ana · 4 pessoas</span></div>
+                <div class="pv-tr"><span class="pv-time"><svg><use href="#i-clock"/></svg>15:55</span><div class="pv-acc"><span class="ic"><svg><use href="#i-user"/></svg></span><b>Ana</b><span>Atendente</span></div></div></div>
+              <div class="pv-body">
+                <div class="pv-card pv-pad pv-grow">
+                  <div class="pv-label">Itens consumidos</div>
+                  <table class="pv-table num">
+                    <thead><tr><th>Item</th><th>Qtd</th><th>Unit.</th><th>Total</th></tr></thead>
+                    <tbody>
+                      <tr><td>Cappuccino italiano</td><td>2</td><td>14,00</td><td>28,00</td></tr>
+                      <tr><td>Latte</td><td>1</td><td>13,00</td><td>13,00</td></tr>
+                      <tr><td>Croissant</td><td>1</td><td>12,00</td><td>12,00</td></tr>
+                      <tr><td>Fatia de Pavlova</td><td>1</td><td>22,00</td><td>22,00</td></tr>
+                      <tr><td>Croque Monsieur</td><td>1</td><td>32,00</td><td>32,00</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="pv-muted" style="margin-top:12px">Mesa aberta às 15:10 por Ana</div>
+                </div>
+                <div class="pv-card pv-pad" style="width:330px;display:flex;flex-direction:column">
+                  <div class="pv-label">Resumo</div>
+                  <div class="pv-row num" style="margin-top:6px"><span>Subtotal</span><b>R$ 107,00</b></div>
+                  <div class="pv-row num"><span style="display:flex;align-items:center;gap:8px"><i class="pv-tog"></i>Taxa de serviço 10%</span><b>R$ 10,70</b></div>
+                  <div class="pv-row num"><span>Desconto</span><b style="color:#3183C5;font-weight:600">Aplicar</b></div>
+                  <div class="pv-hr"></div>
+                  <div class="pv-total num"><span>Total</span><b>R$ 117,70</b></div>
+                  <div class="pv-split">
+                    <div><div style="font-size:12.5px;font-weight:600">Dividir conta</div><div class="pv-muted num">R$ 58,85 por pessoa</div></div>
+                    <div class="pv-step"><button><svg><use href="#i-minus"/></svg></button><b>2</b><button><svg><use href="#i-plus"/></svg></button></div>
+                  </div>
+                  <div class="pv-sp"></div>
+                  <div class="pv-btns"><button class="pv-btn"><svg><use href="#i-print"/></svg>Prévia</button><button class="pv-btn pri" data-go="4" style="flex:1.6">Ir para pagamento</button></div>
                 </div>
               </div>
-              <div style="font-size:0.75rem; color:var(--muted);">20h30</div>
             </div>
           </div>
-        </div>
 
-        <!-- Admin actions -->
-        <div style="padding:0.75rem 1.2rem;">
-          <div style="font-size:0.65rem; color:var(--muted); margin-bottom:0.6rem; letter-spacing:0.06em;">Ações rápidas</div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:6px; padding:0.5rem 0.7rem; font-size:0.72rem; color:var(--white); text-align:center; cursor:default;">🔒 Bloquear mesa</div>
-            <div style="background:var(--card); border:1px solid var(--border); border-radius:6px; padding:0.5rem 0.7rem; font-size:0.72rem; color:var(--white); text-align:center; cursor:default;">📊 Ver histórico</div>
+          <!-- 5 PAGAMENTO -->
+          <div class="pv-screen">
+            <div class="pv-rail"><div class="pv-logo">DS</div>
+              <div class="pv-ni on"><svg><use href="#i-grid"/></svg>Mesas</div>
+              <div class="pv-ni"><svg><use href="#i-bag"/></svg>Balcão</div>
+              <div class="pv-ni"><svg><use href="#i-list"/></svg>Pedidos</div>
+              <div class="pv-ni"><svg><use href="#i-wallet"/></svg>Caixa</div>
+              <div class="pv-sp"></div><div class="pv-ni"><svg><use href="#i-logout"/></svg>Sair</div></div>
+            <div class="pv-main">
+              <div class="pv-top"><div class="pv-tl"><button class="pv-back" data-go="3"><svg><use href="#i-back"/></svg></button><span class="pv-title">Pagamento · Mesa 7</span><span class="pv-sub">Pagamento 2 de 2</span></div>
+                <div class="pv-tr"><span class="pv-time"><svg><use href="#i-clock"/></svg>15:57</span><div class="pv-acc"><span class="ic"><svg><use href="#i-user"/></svg></span><b>Ana</b><span>Atendente</span></div></div></div>
+              <div class="pv-body">
+                <div class="pv-col pv-grow">
+                  <div class="pv-label">Forma de pagamento</div>
+                  <div class="pv-pms" id="pv-pms">
+                    <div class="pv-pm on" data-n="no Pix"><div class="ic"><svg><use href="#i-pix"/></svg></div><b>Pix</b></div>
+                    <div class="pv-pm" data-n="no crédito"><div class="ic"><svg><use href="#i-card"/></svg></div><b>Crédito</b></div>
+                    <div class="pv-pm" data-n="no débito"><div class="ic"><svg><use href="#i-card"/></svg></div><b>Débito</b></div>
+                    <div class="pv-pm" data-n="em dinheiro"><div class="ic"><svg><use href="#i-cash"/></svg></div><b>Dinheiro</b></div>
+                  </div>
+                  <div class="pv-label" style="margin-top:6px">Valor deste pagamento</div>
+                  <div class="pv-card pv-amount"><b class="num">R$ 58,85</b>
+                    <div class="pv-chips"><span class="pv-chip on">Restante</span><span class="pv-chip">Metade</span><span class="pv-chip">Outro valor</span></div>
+                  </div>
+                </div>
+                <div class="pv-card pv-pad" style="width:320px;display:flex;flex-direction:column">
+                  <div class="pv-row num"><span>Total da conta</span><b>R$ 117,70</b></div>
+                  <div class="pv-hr"></div>
+                  <div class="pv-label" style="margin-top:6px">Pagamentos recebidos</div>
+                  <div class="pv-paid num"><span class="ck"><svg><use href="#i-check"/></svg></span><span style="flex:1">Crédito</span><b>R$ 58,85</b></div>
+                  <div class="pv-rest num"><span>Falta receber</span><b>R$ 58,85</b></div>
+                  <div class="pv-sp"></div>
+                  <button class="pv-btn pri full" data-go="5" id="pv-confirm">Confirmar R$ 58,85 no Pix</button>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </div>
-    </div>
-  </div>
-</section>
 
-<!-- ══ DETALHES — BOT WHATSAPP ══ -->
-<section id="detalhe-bot">
-  <div style="padding: 3rem 6rem 0; margin-bottom: 1px;">
-    <span class="section-tag reveal">Solução 07 — detalhamento</span>
-    <h3 class="section-title reveal reveal-delay-1" style="font-size:2rem; margin-bottom:0.5rem;">Bot WhatsApp + <em>Atendimento Instagram</em></h3>
-    <p class="section-desc reveal reveal-delay-2" style="margin-bottom:1.5rem;">As encomendas têm formulário próprio. As reservas têm app próprio. O bot fica livre para o que realmente importa: responder dúvidas e redirecionar o cliente para o lugar certo — rápido e sem desgastar a equipe.</p>
-  </div>
-  <div class="detail-block reveal">
-    <div class="detail-left">
-      <span class="detail-label">O que o bot resolve</span>
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-step-num">→</div>
-          <div class="flow-step-text"><strong>Dúvidas frequentes respondidas automaticamente</strong> — horário de funcionamento, endereço, cardápio, formas de pagamento</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">→</div>
-          <div class="flow-step-text"><strong>Interesse em reserva</strong> — bot envia o link do app de reservas da DearSanta para o cliente concluir sozinho</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">→</div>
-          <div class="flow-step-text"><strong>Interesse em encomenda de torta</strong> — bot envia o link do formulário próprio de encomenda</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">→</div>
-          <div class="flow-step-text"><strong>Interesse em evento ou orçamento</strong> — bot envia o link do formulário de orçamento para eventos</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-step-num">→</div>
-          <div class="flow-step-text"><strong>Assuntos que precisam de atendimento humano</strong> — bot sinaliza e transfere para a equipe com contexto da conversa</div>
-        </div>
-      </div>
-
-      <div style="margin-top:1.8rem;">
-        <span class="detail-label">Instagram DMs</span>
-        <div class="flow-steps">
-          <div class="flow-step">
-            <div class="flow-step-num">→</div>
-            <div class="flow-step-text">Mensagens diretas no Instagram respondidas com o mesmo fluxo do WhatsApp — via integração nativa no DataCrazy</div>
+          <!-- 6 FINALIZADO -->
+          <div class="pv-screen">
+            <div class="pv-rail"><div class="pv-logo">DS</div>
+              <div class="pv-ni on"><svg><use href="#i-grid"/></svg>Mesas</div>
+              <div class="pv-ni"><svg><use href="#i-bag"/></svg>Balcão</div>
+              <div class="pv-ni"><svg><use href="#i-list"/></svg>Pedidos</div>
+              <div class="pv-ni"><svg><use href="#i-wallet"/></svg>Caixa</div>
+              <div class="pv-sp"></div><div class="pv-ni"><svg><use href="#i-logout"/></svg>Sair</div></div>
+            <div class="pv-main">
+              <div class="pv-top"><div class="pv-tl"><span class="pv-title">Mesa 7</span><span class="pv-sub">Atendimento encerrado</span></div>
+                <div class="pv-tr"><span class="pv-time"><svg><use href="#i-clock"/></svg>15:58</span><div class="pv-acc"><span class="ic"><svg><use href="#i-user"/></svg></span><b>Ana</b><span>Atendente</span></div></div></div>
+              <div class="pv-body">
+                <div class="pv-card pv-done">
+                  <div class="pv-check"><svg><use href="#i-check"/></svg></div>
+                  <div class="pv-h" style="font-size:24px">Mesa 7 finalizada</div>
+                  <div class="pv-muted num" style="font-size:13px;margin:4px 0 14px">R$ 117,70 recebidos em 2 pagamentos</div>
+                  <div class="pv-row num"><span>Crédito</span><b>R$ 58,85</b></div>
+                  <div class="pv-row num"><span>Pix</span><b>R$ 58,85</b></div>
+                  <div class="pv-row num"><span>Taxa de serviço incluída</span><b>R$ 10,70</b></div>
+                  <div class="pv-row"><span>Atendente</span><b>Ana</b></div>
+                  <div class="pv-row num"><span>Tempo de mesa</span><b>48 min</b></div>
+                  <div class="pv-btns" style="margin-top:14px"><button class="pv-btn"><svg><use href="#i-print"/></svg>Imprimir comprovante</button><button class="pv-btn pri" data-go="1">Liberar mesa</button></div>
+                  <div class="pv-muted" style="margin-top:12px">Nota fiscal segue no Connect Plug nesta fase.</div>
+                </div>
+              </div>
+            </div>
           </div>
+
+          <!-- 7 CAIXA -->
+          <div class="pv-screen">
+            <div class="pv-rail"><div class="pv-logo">DS</div>
+              <div class="pv-ni"><svg><use href="#i-grid"/></svg>Mesas</div>
+              <div class="pv-ni"><svg><use href="#i-bag"/></svg>Balcão</div>
+              <div class="pv-ni"><svg><use href="#i-list"/></svg>Pedidos</div>
+              <div class="pv-ni on"><svg><use href="#i-wallet"/></svg>Caixa</div>
+              <div class="pv-sp"></div><div class="pv-ni"><svg><use href="#i-logout"/></svg>Sair</div></div>
+            <div class="pv-main">
+              <div class="pv-top"><div class="pv-tl"><span class="pv-title">Caixa</span><span class="pv-sub">Turno da tarde · aberto às 14:00</span></div>
+                <div class="pv-tr"><span class="pv-time"><svg><use href="#i-clock"/></svg>18:31</span><div class="pv-acc"><span class="ic"><svg><use href="#i-user"/></svg></span><b>Carla</b><span>Caixa</span></div></div></div>
+              <div class="pv-body">
+                <div class="pv-col pv-grow">
+                  <div class="pv-card pv-kpis num">
+                    <div class="pv-kpi"><div class="pv-label">Vendas do turno</div><b>R$ 2.486,40</b></div>
+                    <div class="pv-kpi"><div class="pv-label">Atendimentos</div><b>63</b></div>
+                    <div class="pv-kpi"><div class="pv-label">Ticket médio</div><b>R$ 39,47</b></div>
+                  </div>
+                  <div class="pv-card pv-pad num">
+                    <div class="pv-label" style="margin-bottom:6px">Por forma de pagamento</div>
+                    <div class="pv-bar"><span>Pix</span><span class="tr"><i style="width:45%;background:#3183C5"></i></span><span class="v">R$ 1.120,50</span><span class="p">45%</span></div>
+                    <div class="pv-bar"><span>Crédito</span><span class="tr"><i style="width:30%;background:#5A9BD3"></i></span><span class="v">R$ 742,30</span><span class="p">30%</span></div>
+                    <div class="pv-bar"><span>Débito</span><span class="tr"><i style="width:18%;background:#8CB9E1"></i></span><span class="v">R$ 448,60</span><span class="p">18%</span></div>
+                    <div class="pv-bar"><span>Dinheiro</span><span class="tr"><i style="width:7%;background:#B98A4E"></i></span><span class="v">R$ 175,00</span><span class="p">7%</span></div>
+                  </div>
+                  <div class="pv-card pv-pad num">
+                    <div class="pv-label" style="margin-bottom:2px">Por atendente</div>
+                    <div class="pv-att"><span class="ic"><svg><use href="#i-user"/></svg></span><span>Bruno</span><small>24 atendimentos</small><b>R$ 951,30</b></div>
+                    <div class="pv-att"><span class="ic"><svg><use href="#i-user"/></svg></span><span>Ana</span><small>21 atendimentos</small><b>R$ 864,20</b></div>
+                    <div class="pv-att"><span class="ic"><svg><use href="#i-user"/></svg></span><span>Carla</span><small>18 atendimentos</small><b>R$ 670,90</b></div>
+                  </div>
+                </div>
+                <div class="pv-card pv-pad num" style="width:300px;display:flex;flex-direction:column">
+                  <div class="pv-label">Dinheiro na gaveta</div>
+                  <div class="pv-row" style="margin-top:6px"><span>Fundo de troco</span><b>R$ 200,00</b></div>
+                  <div class="pv-row"><span>Vendas em dinheiro</span><b>+ R$ 175,00</b></div>
+                  <div class="pv-row"><span>Sangria às 16:40</span><b>− R$ 100,00</b></div>
+                  <div class="pv-hr"></div>
+                  <div class="pv-total"><span>Esperado</span><b style="font-size:26px">R$ 275,00</b></div>
+                  <div class="pv-sp"></div>
+                  <div class="pv-btns"><button class="pv-btn"><svg><use href="#i-arrowup"/></svg>Sangria</button><button class="pv-btn"><svg><use href="#i-arrowdown"/></svg>Suprimento</button></div>
+                  <button class="pv-btn pri full" style="margin-top:8px">Fechar caixa</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
 
-    <div class="detail-right" style="display:flex; flex-direction:column; gap:1.5rem;">
-      <span class="detail-label">A lógica por trás</span>
-
-      <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; border-left:3px solid var(--gold);">
-        <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); margin-bottom:0.6rem;">Encomendas já têm formulário próprio</div>
-        <div style="font-size:0.82rem; color:var(--muted); line-height:1.65;">O cliente que quer fazer uma encomenda vai direto para o formulário da DearSanta — estruturado, com confirmação automática e fluxo de produção. O bot só entrega o link.</div>
-      </div>
-
-      <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; border-left:3px solid #4A9EFF;">
-        <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); margin-bottom:0.6rem;">Reservas já têm app próprio</div>
-        <div style="font-size:0.82rem; color:var(--muted); line-height:1.65;">O cliente que quer reservar uma mesa acessa o app da DearSanta — escolhe mesa, data, horário e confirma. O bot entrega o link. O app resolve o resto.</div>
-      </div>
-
-      <div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.5rem; border-left:3px solid var(--green);">
-        <div style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); margin-bottom:0.6rem;">O bot foca em eficiência real</div>
-        <div style="font-size:0.82rem; color:var(--muted); line-height:1.65;">Com os fluxos pesados resolvidos por sistemas próprios, o bot fica leve, rápido e certeiro — respondendo o que precisa ser respondido e redirecionando o que precisa ser redirecionado.</div>
-      </div>
+    <div class="pv-foot">
+      <p class="pv-cap" id="pv-cap"></p>
+      <div class="pv-nav-btns"><button id="pv-prev" aria-label="Tela anterior">←</button><button id="pv-next" aria-label="Próxima tela">→</button></div>
     </div>
   </div>
 </section>
 
-<!-- ══ INFRAESTRUTURA ══ -->
-<section class="section-wrap" id="infra" style="padding-top:5rem;">
-  <div class="section-header">
-    <span class="section-tag reveal">Infraestrutura</span>
-    <h2 class="section-title reveal reveal-delay-1">O que sustenta<br><em>tudo isso</em></h2>
-    <p class="section-desc reveal reveal-delay-2">Tecnologia selecionada para ser robusta, escalável e com custo justo para o porte da DearSanta.</p>
-  </div>
-  <div class="infra-grid reveal reveal-delay-2">
-    <div class="infra-card">
-      <span class="infra-icon">🖥️</span>
-      <div class="infra-name">VPS Principal</div>
-      <div class="infra-desc">Servidor cloud dedicado onde roda toda a infraestrutura ativa — n8n, Uazapi, banco de dados e aplicações próprias.</div>
-      <span class="infra-badge">essencial</span>
-    </div>
-    <div class="infra-card">
-      <span class="infra-icon">🛡️</span>
-      <div class="infra-name">VPS de Backup</div>
-      <div class="infra-desc">Servidor reserva para evitar quedas. Se a VPS principal tiver qualquer instabilidade, o backup entra automaticamente — zero downtime.</div>
-      <span class="infra-badge">essencial</span>
-    </div>
-    <div class="infra-card">
-      <span class="infra-icon">⚙️</span>
-      <div class="infra-name">n8n (self-hosted)</div>
-      <div class="infra-desc">Hub central de automações — conecta todos os formulários, WhatsApp, APIs externas e tudo mais em fluxos visuais automatizados.</div>
-      <span class="infra-badge">essencial</span>
-    </div>
-    <div class="infra-card">
-      <span class="infra-icon">💬</span>
-      <div class="infra-name">Uazapi</div>
-      <div class="infra-desc">Integração do WhatsApp Business para o bot de atendimento e todos os disparos automáticos de confirmação e notificação.</div>
-      <span class="infra-badge">essencial</span>
-    </div>
-    <div class="infra-card">
-      <span class="infra-icon">📊</span>
-      <div class="infra-name">Google Workspace</div>
-      <div class="infra-desc">Sheets como banco de dados e planilha de produção, Drive para documentos e Calendar integrado ao app de reservas.</div>
-      <span class="infra-badge">essencial</span>
-    </div>
-    <div class="infra-card">
-      <span class="infra-icon">🗄️</span>
-      <div class="infra-name">PostgreSQL</div>
-      <div class="infra-desc">Banco de dados principal — armazena pedidos, reservas, candidatos e todos os dados gerados pelos formulários e app de forma segura e persistente.</div>
-      <span class="infra-badge">essencial</span>
-    </div>
-    <div class="infra-card">
-      <span class="infra-icon">⚡</span>
-      <div class="infra-name">Redis</div>
-      <div class="infra-desc">Cache em memória para sessões ativas e filas de disparo — garante que o bot responda rápido e os fluxos rodem sem travamento mesmo em pico de demanda.</div>
-      <span class="infra-badge">essencial</span>
-    </div>
-    <div class="infra-card">
-      <span class="infra-icon">🔧</span>
-      <div class="infra-name">API Backend (Node.js)</div>
-      <div class="infra-desc">Camada de lógica que sustenta os formulários próprios e o app de reservas — processa pedidos, valida dados e se comunica com o n8n e o banco de dados.</div>
-      <span class="infra-badge">essencial</span>
-    </div>
-    <div class="infra-card">
-      <span class="infra-icon">🟢</span>
-      <div class="infra-name">Supabase</div>
-      <div class="infra-desc">Plataforma open-source de backend — autenticação, banco de dados em tempo real e armazenamento de arquivos. Base de dados secundária com sincronização automática.</div>
-      <span class="infra-badge">essencial</span>
+<!-- FORA DESTA FASE -->
+<section class="secao" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow blue reveal">Fora desta fase</div>
+    <h2 class="secao-titulo reveal rd1" style="font-size:clamp(1.8rem,3.2vw,2.6rem)">O que fica <em>para depois.</em></h2>
+    <p class="secao-intro reveal rd2">Enquanto isso, o Connect Plug segue cuidando do que ainda não foi migrado.</p>
+    <div class="fora">
+      <div class="fora-item reveal"><div class="fora-dot"></div><div><b>Emissão de NFC-e</b><span>Continua no Connect Plug até a fase fiscal.</span></div></div>
+      <div class="fora-item reveal rd1"><div class="fora-dot"></div><div><b>Controle de estoque</b><span>Fase 2.</span></div></div>
+      <div class="fora-item reveal"><div class="fora-dot"></div><div><b>Financeiro</b><span>Fase 3.</span></div></div>
+      <div class="fora-item reveal rd1"><div class="fora-dot"></div><div><b>Área do cliente e pontos</b><span>Endereço reservado, desenvolvimento em fase futura.</span></div></div>
     </div>
   </div>
 </section>
 
-<!-- ══ CRONOGRAMA ══ -->
-<section style="padding: 0 6rem 6rem;" id="cronograma">
-  <div class="section-header" style="margin-bottom:2.5rem;">
-    <span class="section-tag reveal">Cronograma</span>
-    <h2 class="section-title reveal reveal-delay-1">Pronto antes<br>do <em>inverno.</em></h2>
-    <p class="section-desc reveal reveal-delay-2">4 semanas de implementação. Estrutura completa antes do pico de demanda.</p>
-  </div>
-  <div style="display:grid; grid-template-columns: repeat(2, 1fr); gap:1px; background:var(--border); border:1px solid var(--border);" class="reveal reveal-delay-3">
-    <div style="background:var(--card); padding:2rem; border-top: 2px solid var(--gold);">
-      <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem;">Semanas 1–2</div>
-      <div style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; margin-bottom:1.2rem;">Fase 1 — Base e Formulários</div>
-      <div class="flow-steps">
-        <div class="flow-step"><div class="flow-step-num">✓</div><div class="flow-step-text">VPS Principal + VPS Backup configurados</div></div>
-        <div class="flow-step"><div class="flow-step-num">✓</div><div class="flow-step-text">n8n + Uazapi (WhatsApp)</div></div>
-        <div class="flow-step"><div class="flow-step-num">✓</div><div class="flow-step-text">DataCrazy CRM — pipeline e integrações</div></div>
-        <div class="flow-step"><div class="flow-step-num">✓</div><div class="flow-step-text">Formulário de orçamento para eventos</div></div>
-        <div class="flow-step"><div class="flow-step-num">✓</div><div class="flow-step-text">Formulário dinâmico de encomenda de tortas</div></div>
-        <div class="flow-step"><div class="flow-step-num">✓</div><div class="flow-step-text">Formulário de processo seletivo</div></div>
-      </div>
-    </div>
-    <div style="background:var(--card); padding:2rem; border-top: 2px solid var(--green);">
-      <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); margin-bottom:0.5rem;">Semanas 3–4</div>
-      <div style="font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; margin-bottom:1.2rem;">Fase 2 — Apps, Bot e Entrega</div>
-      <div class="flow-steps">
-        <div class="flow-step"><div class="flow-step-num">✓</div><div class="flow-step-text">App de reservas próprio com painel admin</div></div>
-        <div class="flow-step"><div class="flow-step-num">✓</div><div class="flow-step-text">Bot WhatsApp + Instagram DMs integrado</div></div>
-        <div class="flow-step"><div class="flow-step-num">✓</div><div class="flow-step-text">Pesquisa de satisfação — 3 formas de avaliação</div></div>
-        <div class="flow-step"><div class="flow-step-num">✓</div><div class="flow-step-text">Todos os fluxos conectados e testados</div></div>
-        <div class="flow-step"><div class="flow-step-num">✓</div><div class="flow-step-text">Treinamento com a equipe + entrega final</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ INVESTIMENTO ══ -->
-<section class="pricing-section" id="investimento">
-  <span class="section-tag reveal">Investimento</span>
-  <h2 class="section-title reveal reveal-delay-1">Valores e<br><em>condições.</em></h2>
-  <p class="section-desc reveal reveal-delay-2">Setup único + Mensalidade de manutenção e infraestrutura</p>
-  <p class="section-desc reveal reveal-delay-3" style="margin-top:0.5rem; font-style:italic; color:var(--gold);">A agência cuida do marketing e traz os clientes. Eu cuido da operação e não deixa nenhum cair. Juntos, o João foca no que faz a DearSanta ser especial.</p>
-
-  <div class="pricing-grid reveal reveal-delay-3">
-    <div class="price-card featured">
-      <span class="price-label">Setup — pagamento único</span>
-      <div class="price-title">Implementação completa</div>
-      <div class="price-subtitle">Todas as 7 automações + configuração de infraestrutura + treinamento</div>
-      <div class="price-amount"><sup>R$</sup>8.200</div>
-      <div class="price-period">pagamento único · parcelamento a combinar</div>
-      <ul class="price-items">
-        <li>Configuração completa DataCrazy CRM</li>
-        <li>Formulário orçamento de eventos + pré-orçamento automático</li>
-        <li>Formulário dinâmico de encomenda de tortas + Pix</li>
-        <li>Pesquisa de satisfação — 3 formas de avaliação</li>
-        <li>Formulário de processo seletivo + pipeline</li>
-        <li>Sistema de reservas próprio (app cliente + painel admin)</li>
-        <li>Bot WhatsApp + atendimento Instagram DMs</li>
-      </ul>
-    </div>
-
-    <div class="price-card">
-      <span class="price-label">Mensalidade — suporte contínuo</span>
-      <div class="price-title">Manutenção e evolução</div>
-      <div class="price-subtitle">Eu cuido da operação. Você cuida da cafeteria.</div>
-      <div class="price-amount"><sup>R$</sup>1.200</div>
-      <div class="price-period">por mês · sem fidelidade mínima</div>
-      <ul class="price-items">
-        <li>Monitoramento de todos os fluxos ativos</li>
-        <li>Correções e ajustes de automações</li>
-        <li>Suporte via WhatsApp todos os dias da semana, sempre que disponível</li>
-        <li>Pequenas evoluções incluídas</li>
-      </ul>
-      <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
-        <div style="font-size:0.65rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-bottom:0.8rem;">Infraestrutura mensal inclusa</div>
-        <ul class="price-items">
-          <li>VPS Principal — servidor de produção</li>
-          <li>VPS de Backup — alta disponibilidade</li>
-          <li>Uazapi — integração WhatsApp Business</li>
-          <li>PostgreSQL — banco de dados principal dos sistemas</li>
-          <li>Redis — cache e gerenciamento de sessões em tempo real</li>
-          <li>Node.js / API backend — lógica dos formulários e app de reservas</li>
-          <li>Supabase — backend em tempo real, autenticação e armazenamento</li>
+<!-- INVESTIMENTO -->
+<section class="secao">
+  <div class="wrap">
+    <div class="eyebrow reveal">Investimento</div>
+    <h2 class="secao-titulo reveal rd1">Fase 1, <em class="verde">valor fechado.</em></h2>
+    <p class="secao-intro reveal rd2">Implementação completa da Fase 1.</p>
+    <div class="invest-grid" style="grid-template-columns:1fr;max-width:620px">
+      <div class="invest-card main reveal">
+        <span class="invest-label">Implementação · Fase 1</span>
+        <div class="invest-valor">R$ 3.880<sup>,98</sup></div>
+        <ul class="invest-list">
+          <li>Nova estrutura de subdomínios</li>
+          <li>PDV com login da equipe e mapa de mesas</li>
+          <li>Cadastro de produtos com dados fiscais</li>
+          <li>Fechamento de conta e formas de pagamento</li>
+          <li>Histórico por funcionário e relatórios de venda</li>
+          <li>Treinamento da equipe</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-
-
 <script>
-  // Progress bar
-  window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const pct = (window.scrollY / (h.scrollHeight - h.clientHeight)) * 100;
-    document.getElementById('progress').style.width = pct + '%';
-  });
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-  // Scroll reveal
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.08 });
+/* PRÉVIA DO PDV */
+(function(){
+  const stage=document.getElementById('pv-stage'),canvas=document.getElementById('pv-canvas');
+  const fit=()=>{canvas.style.transform='scale('+(stage.clientWidth/1000)+')'};
+  fit(); new ResizeObserver(fit).observe(stage);
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  const tabs=[...document.querySelectorAll('#pv-tabs .pv-tab')];
+  const screens=[...canvas.querySelectorAll('.pv-screen')];
+  const cap=document.getElementById('pv-cap');
+  const caps=[
+    ['Login','Cada funcionário entra com seu perfil e PIN. Tudo que fizer fica registrado no nome dele.'],
+    ['Mesas','O salão inteiro numa tela: mesas livres, ocupadas, tempo de mesa e conta pedida.'],
+    ['Pedido','Itens por categoria, observação no próprio item e envio para a cozinha em um toque.'],
+    ['Conta','Resumo com taxa de serviço, desconto e divisão entre as pessoas da mesa.'],
+    ['Pagamento','Conta paga em mais de uma forma, mostrando sempre quanto falta receber.'],
+    ['Finalizado','Conta fechada, comprovante impresso e mesa liberada no mapa.'],
+    ['Caixa','Fechamento do turno: vendas por forma de pagamento, por atendente e dinheiro esperado na gaveta.']
+  ];
+  let cur=0;
+  function go(i){
+    cur=(i+screens.length)%screens.length;
+    screens.forEach((s,k)=>s.classList.toggle('on',k===cur));
+    tabs.forEach((t,k)=>t.classList.toggle('on',k===cur));
+    tabs[cur].scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+    cap.innerHTML='<b>'+caps[cur][0]+'</b>'+caps[cur][1];
+  }
+  tabs.forEach((t,k)=>t.addEventListener('click',()=>go(k)));
+  canvas.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+  document.getElementById('pv-prev').onclick=()=>go(cur-1);
+  document.getElementById('pv-next').onclick=()=>go(cur+1);
+  go(0);
+
+  /* login: perfil + PIN */
+  document.querySelectorAll('#pv-ops .pv-op').forEach(o=>o.addEventListener('click',()=>{
+    document.querySelectorAll('#pv-ops .pv-op').forEach(x=>x.classList.remove('on'));o.classList.add('on');
+  }));
+  const dots=[...document.querySelectorAll('#pv-dots i')];
+  let pin=2;
+  const paint=()=>dots.forEach((d,k)=>d.classList.toggle('f',k<pin));
+  canvas.querySelectorAll('[data-k]').forEach(k=>k.addEventListener('click',()=>{
+    if(pin>=4)return; pin++; paint();
+    if(pin===4)setTimeout(()=>{go(1);pin=2;paint();},350);
+  }));
+  canvas.querySelector('[data-del]').addEventListener('click',()=>{pin=Math.max(0,pin-1);paint();});
+  canvas.querySelector('[data-clear]').addEventListener('click',()=>{pin=0;paint();});
+
+  /* pagamento: forma selecionada */
+  const conf=document.getElementById('pv-confirm');
+  document.querySelectorAll('#pv-pms .pv-pm').forEach(p=>p.addEventListener('click',()=>{
+    document.querySelectorAll('#pv-pms .pv-pm').forEach(x=>x.classList.remove('on'));p.classList.add('on');
+    conf.textContent='Confirmar R$ 58,85 '+p.dataset.n;
+  }));
+})();
 </script>
 </body>
 </html>
